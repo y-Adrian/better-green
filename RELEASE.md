@@ -31,7 +31,7 @@ npm run release:pack   # 默认 better-green / y-Adrian/better-green / Adrian <z
 ```bash
 npm login
 npm whoami   # 应返回 npm 账号名；当前 token 会返回 E401
-npm publish dist/better-green-0.3.0.tgz --access public
+npm publish ./dist/better-green-0.3.0.tgz --access public
 npm view better-green version
 npm view better-green dist.shasum dist.integrity
 ```
@@ -71,7 +71,7 @@ dsh-market 使用社区目录 `awesome-dsh-plugin` 作为插件注册表，市�
 ## 版本升级（后续）
 
 1. 更新 `package.json` 的 `version`、`CHANGELOG.md`，必要时同步 `client.js` 页脚版本与 `docs/preview.svg` 版本标注。
-2. `npm test` → `npm run release:pack ...` → `npm publish dist/<name>-<new>.tgz --access public`。
+2. `npm test` → `npm run release:pack ...` → `npm publish ./dist/<name>-<new>.tgz --access public`。
 3. `git commit`、打 tag `v<version>`、推送并创建 GitHub Release。
 
 ## 回滚 / 撤销

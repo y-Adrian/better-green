@@ -68,13 +68,13 @@ npm run release:pack
 # → dist/better-green-0.3.0.tgz + dist/release-manifest.json（含文件清单与 sha256）
 
 npm login                                  # 需要已登录 npm 且该包名 / scope 归你所有
-npm publish dist/better-green-0.3.0.tgz --access public
+npm publish ./dist/better-green-0.3.0.tgz --access public
 npm view better-green version      # 确认已上架
 ```
 
 发布脚本会为产物：移除 `private`、写入 `publishConfig.access = public`、注入 `repository / homepage / bugs` 与作者、剔除 `tests` 与 `scripts`、并把 `cordis.patch.yml` 中的插入名改写为公共包名，使生成的 tarball 可直接安装。完整检查清单（GitHub 仓库、npm 2FA、首次验证、GitHub Release、提交 `awesome-dsh-plugin` 收录）见 [RELEASE.md](RELEASE.md)，版本记录见 [CHANGELOG.md](CHANGELOG.md)。
 
-> 现状：**尚未发布**。包名与仓库名已确定为 `better-green`，默认作者为 `Adrian <zhaoxu7263@163.com>`，GitHub 账号 `y-Adrian` 已登录；发布前只差一步：本机 npm 登录态当前返回 401，需要重新 `npm login` 后创建 GitHub 仓库并发布。
+> 发布说明：npm 发布启用了 2FA 时，`npm publish` 会在交互终端提示输入一次性验证码（或传 `--otp=<code>`）；请使用以 `./` 开头的 tarball 路径，避免 npm 把相对路径误解析为 git 地址。
 
 ## 兼容性 / Compatibility
 

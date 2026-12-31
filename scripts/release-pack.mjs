@@ -81,7 +81,7 @@ const manifest = {
   unpackedSize: packed.unpackedSize, entryCount: packed.entryCount, shasum: packed.shasum, sha256,
   builtAt: new Date().toISOString(),
   files: (packed.files || []).map((f) => f.path),
-  next: [`npm publish ${path.relative(root, tarPath)} --access public`, `npm view ${name} version`],
+  next: [`npm publish ./${path.relative(root, tarPath)} --access public`, `npm view ${name} version`],
 }
 writeFileSync(path.join(outDir, 'release-manifest.json'), JSON.stringify(manifest, null, 2) + '\n')
 console.log(`\nPacked ${name}@${pkg.version}`)
@@ -90,6 +90,6 @@ console.log(`  sha256  : ${sha256}`)
 console.log(`  files   : ${manifest.files.join(', ')}`)
 console.log('\nNot published. Next steps:')
 console.log(`  npm login   # if not already authenticated (2FA may be required)`)
-console.log(`  npm publish ${path.relative(root, tarPath)} --access public`)
+console.log(`  npm publish ./${path.relative(root, tarPath)} --access public`)
 console.log(`  npm view ${name} version`)
 console.log('Then tag the repo and submit a PR to awesome-dsh-plugin — see RELEASE.md.')

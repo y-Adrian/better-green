@@ -112,4 +112,4 @@ if (errors.length) {
   process.exit(1)
 }
 console.log('\nReady to pack: npm run release:pack   (defaults: ' + publicName + ' / y-Adrian/better-green)')
-console.log('Then publish:   npm publish dist/<tarball>.tgz --access public')
+console.log('Then publish:   npm publish ./dist/<tarball>.tgz --access public')
