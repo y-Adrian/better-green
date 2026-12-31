@@ -1,13 +1,13 @@
 # 发布流程 / Release Guide
 
-> 当前状态：`0.3.0` 已准备好打包与发布流程，**尚未发布到 npm 或插件市场**。本地 `package.json` 仍是 `@local/bean-green-theme` 且 `private: true`，保证已链接的 desktop profile 不受影响，也不会被误发布。
+> 当前状态：`0.3.0` 已发布到 npm（`better-green@0.3.0`，latest），GitHub 仓库 `y-Adrian/better-green` 与 `v0.3.0` Release 均已上线；社区目录 `awesome-dsh-plugin` 的收录 PR 正在提交。本地 `package.json` 仍是 `@local/bean-green-theme` 且 `private: true`，保证已链接的 desktop profile 不受影响，也不会被误发布。
 
 ## 发布前状态
 
-1. **包名**：`better-green`（npm 查询返回 404、目前可用）。
-2. **仓库**：`y-Adrian/better-green`（GitHub 账号 `y-Adrian` 已通过 `gh` 登录；仓库尚未创建）。
+1. **包名**：`better-green`（npm 上已发布 `0.3.0`，发布账号 `adrian-tobar`）。
+2. **仓库**：`y-Adrian/better-green`（公开仓库，已推送 `main` 与 `v0.3.0` 标签并创建 Release）。
 3. **作者**：`Adrian <zhaoxu7263@163.com>`（git 全局配置，已设为打包默认值）。
-4. **npm 登录**：本机 `~/.npmrc` 中的 token 当前被 registry 拒绝（`npm whoami` → **E401 Unauthorized**）。发布前需要重新执行 `npm login`（可能需要 2FA），并确认 `npm whoami` 返回账号名。
+4. **npm 登录**：本机 `npm whoami` 返回 `adrian-tobar`；发布需在交互终端输入一次性验证码（OTP）。
 
 ## 一键预检 + 打包
 
@@ -30,7 +30,7 @@ npm run release:pack   # 默认 better-green / y-Adrian/better-green / Adrian <z
 
 ```bash
 npm login
-npm whoami   # 应返回 npm 账号名；当前 token 会返回 E401
+npm whoami   # 应返回 npm 账号名 adrian-tobar
 npm publish ./dist/better-green-0.3.0.tgz --access public
 npm view better-green version
 npm view better-green dist.shasum dist.integrity
