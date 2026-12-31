@@ -1,0 +1,3 @@
+- insert:
+    - id: bean-green-theme
+      name: '@local/bean-green-theme'

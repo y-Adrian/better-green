@@ -1,0 +1,57 @@
+{
+  "name": "@local/bean-green-theme",
+  "version": "0.3.0",
+  "private": true,
+  "description": "Bean Green (豆沙绿) — a mainstream-grade DSH theme bundle: 5 styles × light/dark = 10 registered themes, WCAG AA palettes and syntax presets, pre-paint boot, settings page, and JSON config export/import.",
+  "type": "module",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale",
+    "docs",
+    "icon.svg",
+    "README.md",
+    "LICENSE",
+    "tests"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-theme"
+      ]
+    }
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "theme",
+    "bean-green",
+    "豆沙绿",
+    "eyecare",
+    "accessibility",
+    "wcag"
+  ],
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "check": "node --check client.js && node --check index.js",
+    "release:check": "node scripts/release-check.mjs",
+    "release:pack": "node scripts/release-pack.mjs"
+  },
+  "engines": {
+    "dsh": "^0.4.0-rc.2"
+  }
+}

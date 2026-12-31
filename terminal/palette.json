@@ -1,0 +1,60 @@
+{
+  "light": {
+    "name": "豆沙绿",
+    "background": "#E9F1E0",
+    "foreground": "#1E2B19",
+    "bold": "#16210F",
+    "cursor": "#36622D",
+    "cursorText": "#F7FBF2",
+    "selection": "#A9CC93",
+    "selectionText": "#1B2716",
+    "ansi": {
+      "black": "#26331F",
+      "red": "#94403A",
+      "green": "#3E6B33",
+      "yellow": "#6B571B",
+      "blue": "#33576B",
+      "magenta": "#653D52",
+      "cyan": "#31635A",
+      "white": "#5A6A51",
+      "brightBlack": "#4E5D46",
+      "brightRed": "#7E2F26",
+      "brightGreen": "#2C5822",
+      "brightYellow": "#57470F",
+      "brightBlue": "#264A5E",
+      "brightMagenta": "#552F44",
+      "brightCyan": "#24544B",
+      "brightWhite": "#404E38"
+    },
+    "fontSize": 14
+  },
+  "dark": {
+    "name": "豆沙绿·暗",
+    "background": "#10150D",
+    "foreground": "#DCEAD3",
+    "bold": "#F0F7EB",
+    "cursor": "#A8C79B",
+    "cursorText": "#182013",
+    "selection": "#2B3622",
+    "selectionText": "#EAF1E1",
+    "ansi": {
+      "black": "#3A4533",
+      "red": "#D07A70",
+      "green": "#86B47A",
+      "yellow": "#C9B97A",
+      "blue": "#7FA3AE",
+      "magenta": "#B08BA0",
+      "cyan": "#7FB3AA",
+      "white": "#D7E8CE",
+      "brightBlack": "#6C7A64",
+      "brightRed": "#E08A84",
+      "brightGreen": "#A8C79B",
+      "brightYellow": "#DCCB8E",
+      "brightBlue": "#9FBFCA",
+      "brightMagenta": "#C7A3B6",
+      "brightCyan": "#9ECCC3",
+      "brightWhite": "#F2F8ED"
+    },
+    "fontSize": 14
+  }
+}

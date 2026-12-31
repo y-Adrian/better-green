@@ -1,0 +1,16 @@
+{
+  "collection": "ms_theme_adaa6425",
+  "failed_files": [],
+  "last_completed_at": "2026-12-31T16:20:59.113928+08:00",
+  "last_error": "ImportError: Using SOCKS proxy, but the 'socksio' package is not installed. Make sure to install httpx using `pip install httpx[socks]`.",
+  "last_failed_at": "2026-12-31T16:20:59.113928+08:00",
+  "last_started_at": "2026-12-31T16:20:58.907418+08:00",
+  "milvus_uri": "~/.memsearch/milvus.db",
+  "operation": "index",
+  "paths": [
+    "/Users/debris/Documents/deepseek-harness/theme/.memsearch/memory"
+  ],
+  "schema_version": 1,
+  "status": "error",
+  "updated_at": "2026-12-31T16:20:59.113928+08:00"
+}
