@@ -43,6 +43,17 @@ for (const rel of ['index.js', 'client.js', 'cordis.patch.yml', 'icon.svg', 'REA
 }
 for (const dir of ['locale', 'docs']) cpSync(path.join(root, dir), path.join(stage, dir), { recursive: true })
 
+// The module registry keys every client bundle by its package name. The local
+// development copy is linked as @local/bean-green-theme, so its bundle id must
+// be rewritten to the public name or DSH rejects the loaded script with
+// `loaded without registering "<name>" via __ModuleLoader__.load`.
+const clientSource = readFileSync(path.join(stage, 'client.js'), 'utf8')
+const clientId = /^(\s*id:\s*)'@local\/bean-green-theme',/m
+if (!clientId.test(clientSource)) fail('client.js does not declare the expected @local module id')
+const stagedClient = clientSource.replace(clientId, `$1'${name}',`)
+if (stagedClient.includes("id: '@local/")) fail('client.js still declares a @local module id after rewrite')
+writeFileSync(path.join(stage, 'client.js'), stagedClient)
+
 // Rewrite the staged manifest for public distribution
 pkg.name = name
 delete pkg.private
