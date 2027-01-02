@@ -2,6 +2,12 @@
 
 All notable changes to Bean Green (豆沙绿) are documented here. Version numbers follow [SemVer](https://semver.org/).
 
+## [0.3.1] — 2027-01-02
+
+### Fixed
+- 发布包中的客户端模块 ID 现与公共包名一致（`better-green`），修复从 npm / 插件市场安装后被 DSH 拒绝加载的问题；本地开发链接仍使用私有身份 `@local/bean-green-theme`。
+- 打包脚本会自动改写并校验客户端模块 ID，避免发布产物再次出现名称不匹配。
+
 ## [0.3.0] — 2026-12-31
 
 ### Added

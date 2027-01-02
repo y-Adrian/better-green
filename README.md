@@ -65,10 +65,10 @@ Soft bean-paste green, tuned for long reading sessions — now with the feature 
 ```bash
 npm run release:check                      # 预检：元数据、双语 meta、详情单图规则、640×360 特性图、语法与全部测试
 npm run release:pack
-# → dist/better-green-0.3.0.tgz + dist/release-manifest.json（含文件清单与 sha256）
+# → dist/better-green-0.3.1.tgz + dist/release-manifest.json（含文件清单与 sha256）
 
 npm login                                  # 需要已登录 npm 且该包名 / scope 归你所有
-npm publish ./dist/better-green-0.3.0.tgz --access public
+npm publish ./dist/better-green-0.3.1.tgz --access public
 npm view better-green version      # 确认已上架
 ```
 
