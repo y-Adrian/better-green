@@ -1,6 +1,6 @@
 {
   "name": "@local/bean-green-theme",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "private": true,
   "description": "Bean Green (豆沙绿) — a mainstream-grade DSH theme bundle: 5 styles × light/dark = 10 registered themes, WCAG AA palettes and syntax presets, pre-paint boot, settings page, and JSON config export/import.",
   "type": "module",

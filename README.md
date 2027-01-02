@@ -9,9 +9,9 @@ Soft bean-paste green, tuned for long reading sessions — now with the feature 
 
 ## 简介 / Overview
 
-**豆沙绿（Bean Green）** 是一套为长时间阅读与编码设计的工作区主题：以低刺激的豆沙绿为底，5 套风格 × 浅色 / 深色共 **10 款注册主题**，165 个设计令牌，15,120 组文字与背景对比度全部达到 **WCAG AA**（实测最低 4.77:1）。内置双语设置控制台、实时预览、个性化微调、JSON 配置备份、多窗口同步与无闪烁首屏；纯本地运行，不发起任何网络请求。
+**豆沙绿（Bean Green）** 是一套为长时间阅读与编码设计的工作区主题：以低刺激的豆沙绿为底，5 套风格 × 浅色 / 深色共 **10 款注册主题**，165 个设计令牌，15,120 组文字与背景对比度全部达到 **WCAG AA**（实测最低 4.62:1）。内置双语设置控制台、实时预览、个性化微调、JSON 配置备份、多窗口同步与无闪烁首屏；纯本地运行，不发起任何网络请求。
 
-**Bean Green** is a workspace theme for long reading and coding sessions: a low-glare bean-paste green base, five styles × light/dark = **10 registered themes**, 165 design tokens, and all 15,120 text/background contrast pairs at **WCAG AA** (measured minimum 4.77:1). It ships a bilingual settings console, live preview, personalization controls, JSON backup, multi-window sync and a flash-free first paint — fully local, with zero network requests.
+**Bean Green** is a workspace theme for long reading and coding sessions: a low-glare bean-paste green base, five styles × light/dark = **10 registered themes**, 165 design tokens, and all 15,120 text/background contrast pairs at **WCAG AA** (measured minimum 4.62:1). It ships a bilingual settings console, live preview, personalization controls, JSON backup, multi-window sync and a flash-free first paint — fully local, with zero network requests.
 
 ### 快速上手 / Quick start
 
@@ -29,7 +29,7 @@ Soft bean-paste green, tuned for long reading sessions — now with the feature 
 | --- | --- |
 | **5 套风格 × 2 种明暗 = 10 款注册主题** | `bean 豆沙绿` · `celadon 青瓷` · `slate 黛青` · `tea 茶白` · `mist 雾灰`。每款主题都通过 `ctx.theme.register()` 注册为宿主认得的真正主题，而非仅仅覆盖 CSS 变量。 |
 | **实时切换** | 点击风格卡片或调整明暗模式，整个工作区立即重绘；在「设置 → 外观」里切换到内置浅色 / 深色 / 跟随系统时，豆沙绿自动让位并记住你的选择。 |
-| **WCAG AA 对比度保证** | 165 个设计令牌。5 风格 × 3 层次 × 3 描边 × 7 强调色 × 2 明暗 × 24 组文字 / 背景对，共 **15,120 组**，全部 ≥ 4.5:1（实测最低 4.77:1）；风格色相旋转保持相对亮度，因此任意风格色相都不牺牲对比度。 |
+| **WCAG AA 对比度保证** | 165 个设计令牌。5 风格 × 3 层次 × 3 描边 × 7 强调色 × 2 明暗 × 24 组文字 / 背景对，共 **15,120 组**，全部 ≥ 4.5:1（实测最低 4.62:1）；风格色相旋转保持相对亮度，因此任意风格色相都不牺牲对比度。 |
 | **完整个性化** | 明暗模式（跟随系统 / 浅色 / 深色）、画布层次（清浅 / 标准 / 幽深）、描边力度（柔和 / 标准 / 清晰）、7 个预设强调色 + 自定义任意强调色、4 套代码配色（默认 / 林间 / 鲜亮 / 墨韵）、代码字号 10–16 px。 |
 | **专属设置页** | 在设置导航中新增「豆沙绿」页面：实时预览卡片、风格画廊、个性化控件、配置备份与恢复。支持中 / 英双语。 |
 | **代码配色** | 在宿主 Shiki 默认配色之上提供三套经过对比度校验的语法着色（林间 / 鲜亮 / 墨韵），随主题明暗自动切换。 |
@@ -67,10 +67,10 @@ Soft bean-paste green, tuned for long reading sessions — now with the feature 
 ```bash
 npm run release:check                      # 预检：元数据、双语 meta、详情单图规则、640×360 特性图、语法与全部测试
 npm run release:pack
-# → dist/better-green-0.4.0.tgz + dist/release-manifest.json（含文件清单与 sha256）
+# → dist/better-green-0.5.0.tgz + dist/release-manifest.json（含文件清单与 sha256）
 
 npm login                                  # 需要已登录 npm 且该包名 / scope 归你所有
-npm publish ./dist/better-green-0.4.0.tgz --access public
+npm publish ./dist/better-green-0.5.0.tgz --access public
 npm view better-green version      # 确认已上架
 ```
 

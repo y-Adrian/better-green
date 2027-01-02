@@ -1,11 +1,11 @@
 # 发布流程 / Release Guide
 
-> 当前状态：`0.4.0` 已发布到 npm（`better-green@0.4.0`，latest），GitHub 仓库 `y-Adrian/better-green` 的 `main` 与 `v0.4.0` 标签已上线，Release 已创建；社区目录 `awesome-dsh-plugin` 的收录 PR 正在审阅。本地源码包的 `package.json` 仍是 `@local/bean-green-theme` 且 `private: true`，保证已链接的 desktop profile 不受影响，也不会被误发布。
+> 当前状态：`0.5.0` 已在本地完成验证并发布到 GitHub（`v0.5.0` 标签与 Release），GitHub Pages 已同步更新；npm 上 latest 仍为 `0.3.1`（`0.4.0` 与 `0.5.0` 发布需交互输入 OTP），待发布后补记。社区目录 `awesome-dsh-plugin` 的收录 PR 正在审阅。本地源码包的 `package.json` 仍是 `@local/bean-green-theme` 且 `private: true`，保证已链接的 desktop profile 不受影响，也不会被误发布。
 
 ## 发布前状态
 
-1. **包名**：`better-green`（npm 上已发布 `0.4.0`，发布账号 `adrian-tobar`）。
-2. **仓库**：`y-Adrian/better-green`（公开仓库，已推送 `main` 与 `v0.4.0` 标签并创建 Release）。
+1. **包名**：`better-green`（npm latest 为 `0.3.1`，待发布 `0.5.0`，发布账号 `adrian-tobar`）。
+2. **仓库**：`y-Adrian/better-green`（公开仓库，已推送 `main` 与 `v0.5.0` 标签并创建 Release）。
 3. **作者**：`Adrian <zhaoxu7263@163.com>`（git 全局配置，已设为打包默认值）。
 4. **npm 登录**：本机 `npm whoami` 返回 `adrian-tobar`；发布需在交互终端输入一次性验证码（OTP）。
 
@@ -31,14 +31,14 @@ npm run release:pack   # 默认 better-green / y-Adrian/better-green / Adrian <z
 ```bash
 npm login
 npm whoami   # 应返回 npm 账号名 adrian-tobar
-npm publish ./dist/better-green-0.4.0.tgz --access public
+npm publish ./dist/better-green-0.5.0.tgz --access public
 npm view better-green version
 npm view better-green dist.shasum dist.integrity
 ```
 
 - 首次发布若 npm 账号未开启 2FA，按提示完成一次性密码验证；若需要，先在 npm 网站为账号开启 2FA。
 - 发布 tarball 已包含全部运行所需文件；不要直接把本地目录 `npm publish`（会被 `private` 拦住，也缺少公共元数据）。
-- 验证 tarball 内容：`tar -tzf dist/better-green-0.4.0.tgz`，应包含 `package/index.js`、`package/client.js`、`package/cordis.patch.yml`、`package/locale/*.json`、`package/docs/*`、`package/icon.svg`、`package/README.md`、`package/LICENSE`，且不包含 `tests/`、`scripts/`。
+- 验证 tarball 内容：`tar -tzf dist/better-green-0.5.0.tgz`，应包含 `package/index.js`、`package/client.js`、`package/cordis.patch.yml`、`package/locale/*.json`、`package/docs/*`、`package/icon.svg`、`package/README.md`、`package/LICENSE`，且不包含 `tests/`、`scripts/`。
 
 ## 发布后验证
 
@@ -51,13 +51,13 @@ npm view better-green dist.shasum dist.integrity
 ## 仓库与 Release
 
 ```bash
-git init && git add -A && git commit -m "release: bean green theme v0.4.0"
+git init && git add -A && git commit -m "release: bean green theme v0.5.0"
 git branch -M main && git remote add origin git@github.com:y-Adrian/better-green.git
 git push -u origin main
-git tag -a v0.4.0 -m "Better Green v0.4.0" && git push origin v0.4.0
+git tag -a v0.5.0 -m "Better Green v0.5.0" && git push origin v0.5.0
 ```
 
-在 GitHub 创建 Release（选 `v0.4.0`，附上 `dist/release-manifest.json` 与 tarball，或仅说明 npm 版本）。`README.md` 中的预览图会随仓库公开展示。
+在 GitHub 创建 Release（选 `v0.5.0`，附上 `dist/release-manifest.json` 与 tarball，或仅说明 npm 版本）。`README.md` 中的预览图会随仓库公开展示。
 
 ## 提交到社区市场（dsh-market / awesome-dsh-plugin）
 
@@ -76,5 +76,5 @@ dsh-market 使用社区目录 `awesome-dsh-plugin` 作为插件注册表，市�
 
 ## 回滚 / 撤销
 
-- npm 发布后 72 小时内可 `npm unpublish better-green@0.4.0`（或对具体版本 `npm deprecate` 提示升级）；无法直接重发相同版本号，修复后请升级 patch 版本。
+- npm 发布后 72 小时内可 `npm unpublish better-green@0.5.0`（或对具体版本 `npm deprecate` 提示升级）；无法直接重发相同版本号，修复后请升级 patch 版本。
 - 本地开发链接不受发布影响；`dist/` 为生成产物，可安全删除后重新打包。
