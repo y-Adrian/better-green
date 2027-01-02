@@ -13,11 +13,11 @@
 
 /** Light / dark canvas color per style: must match client.js buildPalette(). */
 export const BOOT_BACKGROUNDS = {
-  bean: ['#ECF3E4', '#10150E'],
-  celadon: ['#EAF5F0', '#101716'],
-  slate: ['#E9EEF2', '#0F1114'],
-  tea: ['#F4F4F0', '#181814'],
-  mist: ['#F0F2F0', '#131514'],
+  bean: ['#EEF7E7', '#0F1914'],
+  celadon: ['#EEF8F4', '#14191F'],
+  slate: ['#EDF1F6', '#16131A'],
+  tea: ['#F7F8F3', '#171D17'],
+  mist: ['#F3F6F4', '#161819'],
 };
 
 export const PREFS_STORAGE_KEY = 'bean-green-theme:prefs';

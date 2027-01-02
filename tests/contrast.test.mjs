@@ -136,8 +136,8 @@ test('base bean palette meets AA on primary text and surfaces', () => {
   }
   const light = I.TOKENS['--dsw-alias-bg-base'][0];
   const dark = I.TOKENS['--dsw-alias-bg-base'][1];
-  assert.equal(light, '#ECF3E4');
-  assert.equal(dark, '#10150E');
+  assert.equal(light, '#EEF7E7');
+  assert.equal(dark, '#0F1914');
 });
 
 test('syntax presets meet AA on the code block surface for every style and depth', () => {

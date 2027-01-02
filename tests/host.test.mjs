@@ -88,10 +88,10 @@ test('apply appends the two bootstrap rows to every web index injection table', 
 
 test('default install paints bean light before plugins run and removes the paint later', () => {
   const boot = runBoot();
-  assert.equal(boot.color, '#ECF3E4');
-  assert.equal(boot.bootBg, '#ECF3E4');
+  assert.equal(boot.color, '#EEF7E7');
+  assert.equal(boot.bootBg, '#EEF7E7');
   assert.equal(boot.rootAttrs.has('data-bgp-boot'), true);
-  assert.equal(boot.rootProps.get('--bgp-boot-bg'), '#ECF3E4');
+  assert.equal(boot.rootProps.get('--bgp-boot-bg'), '#EEF7E7');
   assert.equal(boot.bodyAttrs.has('data-ds-dark-theme'), false);
   assert.equal(boot.timers.length, 1);
   assert.equal(boot.timers[0].ms, 4000);
@@ -104,7 +104,7 @@ test('default install paints bean light before plugins run and removes the paint
 
 test('stored style, mode and active flag are respected', () => {
   const slate = runBoot({ stored: { style: 'slate', mode: 'dark', active: true } });
-  assert.equal(slate.color, '#0F1114');
+  assert.equal(slate.color, '#16131A');
   assert.equal(slate.bodyAttrs.has('data-ds-dark-theme'), true);
 
   const off = runBoot({ stored: { style: 'tea', mode: 'dark', active: false } });
@@ -113,24 +113,24 @@ test('stored style, mode and active flag are respected', () => {
   assert.equal(off.timers.length, 0);
 
   const mist = runBoot({ stored: { style: 'mist', mode: 'light', active: true }, systemDark: true });
-  assert.equal(mist.color, '#F0F2F0');
+  assert.equal(mist.color, '#F3F6F4');
   assert.equal(mist.bodyAttrs.has('data-ds-dark-theme'), false);
 
   const invalid = runBoot({ stored: { style: 'nope', mode: 'dark', active: true } });
-  assert.equal(invalid.color, '#10150E');
+  assert.equal(invalid.color, '#0F1914');
 });
 
 test('auto mode follows prefers-color-scheme and legacy preferences remain supported', () => {
   const autoLight = runBoot({ stored: { style: 'tea', mode: 'auto', active: true }, systemDark: false });
-  assert.equal(autoLight.color, '#F4F4F0');
+  assert.equal(autoLight.color, '#F7F8F3');
   const autoDark = runBoot({ stored: { style: 'tea', mode: 'auto', active: true }, systemDark: true });
-  assert.equal(autoDark.color, '#181814');
+  assert.equal(autoDark.color, '#171D17');
   assert.equal(autoDark.bodyAttrs.has('data-ds-dark-theme'), true);
 
   const legacy = runBoot({ legacy: { style: 'celadon' } });
-  assert.equal(legacy.color, '#EAF5F0');
+  assert.equal(legacy.color, '#EEF8F4');
   const legacyDark = runBoot({ legacy: { style: 'bean' }, systemDark: true });
-  assert.equal(legacyDark.color, '#10150E');
+  assert.equal(legacyDark.color, '#0F1914');
 });
 
 test('BOOT_BACKGROUNDS matches the client palette backgrounds for all five styles', () => {
@@ -140,5 +140,5 @@ test('BOOT_BACKGROUNDS matches the client palette backgrounds for all five style
     assert.match(light, /^#[0-9A-F]{6}$/);
     assert.match(dark, /^#[0-9A-F]{6}$/);
   }
-  assert.deepEqual(BOOT_BACKGROUNDS.bean, ['#ECF3E4', '#10150E']);
+  assert.deepEqual(BOOT_BACKGROUNDS.bean, ['#EEF7E7', '#0F1914']);
 });

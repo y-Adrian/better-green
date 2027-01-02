@@ -224,10 +224,10 @@ test('apply registers 10 themes, a settings section and icon, then restores the 
     'bean-green.tea.dark', 'bean-green.tea.light',
   ]);
   assert.equal(h.service.getTheme().preference, 'bean-green.bean.light');
-  assert.equal(h.service.themes.get('bean-green.bean.light').tokens['--dsw-alias-bg-base'], '#ECF3E4');
-  assert.equal(h.service.themes.get('bean-green.bean.dark').tokens['--dsw-alias-bg-base'], '#10150E');
+  assert.equal(h.service.themes.get('bean-green.bean.light').tokens['--dsw-alias-bg-base'], '#EEF7E7');
+  assert.equal(h.service.themes.get('bean-green.bean.dark').tokens['--dsw-alias-bg-base'], '#0F1914');
   assert.ok(h.service.overrides.has(OVERLAY));
-  assert.equal(h.service.overrides.get(OVERLAY)['--dsw-alias-bg-base'].dark, '#10150E');
+  assert.equal(h.service.overrides.get(OVERLAY)['--dsw-alias-bg-base'].dark, '#0F1914');
   const sections = h.registrations.filter((r) => r.name === 'settings.section');
   assert.equal(sections.length, 1);
   assert.equal(sections[0].id, 'bean-green');
@@ -249,13 +249,13 @@ test('switching style and mode re-registers nothing, retargets the theme id and 
   I.applyPrefs({ style: 'slate' });
   assert.equal(h.service.getTheme().preference, 'bean-green.slate.light');
   assert.equal(h.service.overrides.size, 1);
-  assert.equal(h.service.overrides.get(OVERLAY)['--dsw-alias-bg-base'].light, '#E9EEF2');
+  assert.equal(h.service.overrides.get(OVERLAY)['--dsw-alias-bg-base'].light, '#EDF1F6');
   assert.ok(h.storage.data.get('bean-green-theme:prefs'));
   assert.equal(JSON.parse(h.storage.data.get('bean-green-theme:prefs')).style, 'slate');
 
   I.applyPrefs({ mode: 'dark' });
   assert.equal(h.service.getTheme().preference, 'bean-green.slate.dark');
-  assert.equal(h.service.themes.get('bean-green.slate.dark').tokens['--dsw-alias-bg-base'], '#0F1114');
+  assert.equal(h.service.themes.get('bean-green.slate.dark').tokens['--dsw-alias-bg-base'], '#16131A');
   assert.equal(h.service.overrides.size, 1);
 
   I.applyPrefs({ mode: 'auto' });
