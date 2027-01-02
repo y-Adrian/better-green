@@ -3,6 +3,8 @@
 A first-party-quality theme bundle for the DeepSeek Harness (DSH) Web GUI.  
 Soft bean-paste green, tuned for long reading sessions — now with the feature set expected from mainstream DSH theme plugins.
 
+在线主页 / Website: [https://y-adrian.github.io/better-green/](https://y-adrian.github.io/better-green/)
+
 ![Bean Green theme preview](docs/preview.svg)
 
 ## 简介 / Overview

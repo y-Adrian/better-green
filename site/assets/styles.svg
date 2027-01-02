@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="250" viewBox="0 0 960 250" role="img" aria-label="Five Bean Green styles in light and dark">
+<rect x="0" y="0" width="960" height="250" rx="0" fill="#F4F8EF" opacity="1"/>
+<text x="30" y="38" font-size="20" fill="#1B2A16" font-weight="bold" font-family="'PingFang SC', 'Hiragino Sans GB', system-ui, -apple-system, 'Segoe UI', sans-serif" text-anchor="start" opacity="1">五套风格 · Light / Dark</text>
+<text x="30" y="58" font-size="11" fill="#37492F" font-weight="normal" font-family="'PingFang SC', 'Hiragino Sans GB', system-ui, -apple-system, 'Segoe UI', sans-serif" text-anchor="start" opacity="1">同一套设计令牌换用不同色相与明度倾向，对比度保证不随风格下降。</text>
+<rect x="30" y="78" width="170" height="126" rx="12" fill="#ECF3E4" stroke="#C9D8BC" stroke-width="1" opacity="1"/>
+<path d="M142 78 h46 a12 12 0 0 1 12 12 v114 h-46 a12 12 0 0 1 -12 -12 z" fill="#10150E"/>
+<rect x="40" y="90" width="94" height="40" rx="8" fill="#FAFDF7" opacity="1"/>
+<text x="48" y="106" font-size="11" fill="#1B2A16" font-weight="bold" font-family="'PingFang SC', 'Hiragino Sans GB', system-ui, -apple-system, 'Segoe UI', sans-serif" text-anchor="start" opacity="1">豆沙绿</text>
+<text x="48" y="121" font-size="9" fill="#256039" font-weight="normal" font-family="'PingFang SC', 'Hiragino Sans GB', system-ui, -apple-system, 'Segoe UI', sans-serif" text-anchor="start" opacity="1">正文 Aa · 链接</text>
+<rect x="46" y="140" width="54" height="20" rx="5" fill="#3F6F3C" opacity="1"/>
+<text x="73" y="154" font-size="9" fill="#FFFFFF" font-weight="bold" font-family="'PingFang SC', 'Hiragino Sans GB', system-ui, -apple-system, 'Segoe UI', sans-serif" text-anchor="middle" opacity="1">按钮</text>
+<rect x="152" y="90" width="40" height="40" rx="8" fill="#181F14" opacity="1"/>
+<text x="160" y="107" font-size="10" fill="#E8F1E2" font-weight="bold" font-family="'PingFang SC', 'Hiragino Sans GB', system-ui, -apple-system, 'Segoe UI', sans-serif" text-anchor="start" opacity="1">暗</text>
+<text x="160" y="122" font-size="9" fill="#A6D296" font-weight="normal" font-family="Menlo, Monaco, 'SF Mono', Consolas, monospace" text-anchor="start" opacity="1">Aa</text>
+<rect x="152" y="140" width="40" height="20" rx="5" fill="#A8C79B" opacity="1"/>
+<text x="172" y="154" font-size="9" fill="#182013" font-weight="bold" font-family="Menlo, Monaco, 'SF Mono', Consolas, monospace" text-anchor="middle" opacity="1">Aa</text>
+<text x="40" y="188" font-size="10.5" fill="#1B2A16" font-weight="bold" font-family="'PingFang SC', 'Hiragino Sans GB', system-ui, -apple-system, 'Segoe UI', sans-serif" text-anchor="start" opacity="1">豆沙绿 Bean</text>
+<text x="40" y="202" font-size="8.5" fill="#44573D" font-weight="normal" font-family="'PingFang SC', 'Hiragino Sans GB', system-ui, -apple-system, 'Segoe UI', sans-serif" text-anchor="start" opacity="1">Aa 正文 · 强调 · 边框</text>
+<circle cx="40" cy="216" r="5" fill="#3F6F3C"/>
+<circle cx="40" cy="230" r="5" fill="#A8C79B"/>
+<circle cx="56" cy="216" r="5" fill="#1B2A16"/>
+<circle cx="56" cy="230" r="5" fill="#E8F1E2"/>
+<circle cx="72" cy="216" r="5" fill="#256039"/>
+<circle cx="72" cy="230" r="5" fill="#A6D296"/>
+<rect x="213" y="78" width="170" height="126" rx="12" fill="#EAF5F0" stroke="#C9D8BC" stroke-width="1" opacity="1"/>
+<path d="M325 78 h46 a12 12 0 0 1 12 12 v114 h-46 a12 12 0 0 1 -12 -12 z" fill="#101716"/>
+<rect x="223" y="90" width="94" height="40" rx="8" fill="#FCFEFD" opacity="1"/>
+<text x="231" y="106" font-size="11" fill="#182926" font-weight="bold" font-family="'PingFang SC', 'Hiragino Sans GB', system-ui, -apple-system, 'Segoe UI', sans-serif" text-anchor="start" opacity="1">青瓷</text>
+<text x="231" y="121" font-size="9" fill="#325970" font-weight="normal" font-family="'PingFang SC', 'Hiragino Sans GB', system-ui, -apple-system, 'Segoe UI', sans-serif" text-anchor="start" opacity="1">正文 Aa · 链接</text>
+<rect x="229" y="140" width="54" height="20" rx="5" fill="#406C6A" opacity="1"/>
+<text x="256" y="154" font-size="9" fill="#FFFFFF" font-weight="bold" font-family="'PingFang SC', 'Hiragino Sans GB', system-ui, -apple-system, 'Segoe UI', sans-serif" text-anchor="middle" opacity="1">按钮</text>
+<rect x="335" y="90" width="40" height="40" rx="8" fill="#17211E" opacity="1"/>
+<text x="343" y="107" font-size="10" fill="#E5F1EC" font-weight="bold" font-family="'PingFang SC', 'Hiragino Sans GB', system-ui, -apple-system, 'Segoe UI', sans-serif" text-anchor="start" opacity="1">暗</text>
+<text x="343" y="122" font-size="9" fill="#9FD0C4" font-weight="normal" font-family="Menlo, Monaco, 'SF Mono', Consolas, monospace" text-anchor="start" opacity="1">Aa</text>
+<rect x="335" y="140" width="40" height="20" rx="5" fill="#A1C6BC" opacity="1"/>
+<text x="355" y="154" font-size="9" fill="#15201C" font-weight="bold" font-family="Menlo, Monaco, 'SF Mono', Consolas, monospace" text-anchor="middle" opacity="1">Aa</text>
+<text x="223" y="188" font-size="10.5" fill="#1B2A16" font-weight="bold" font-family="'PingFang SC', 'Hiragino Sans GB', system-ui, -apple-system, 'Segoe UI', sans-serif" text-anchor="start" opacity="1">青瓷 Celadon</text>
+<text x="223" y="202" font-size="8.5" fill="#44573D" font-weight="normal" font-family="'PingFang SC', 'Hiragino Sans GB', system-ui, -apple-system, 'Segoe UI', sans-serif" text-anchor="start" opacity="1">Aa 正文 · 强调 · 边框</text>
+<circle cx="223" cy="216" r="5" fill="#406C6A"/>
+<circle cx="223" cy="230" r="5" fill="#A1C6BC"/>
+<circle cx="239" cy="216" r="5" fill="#182926"/>
+<circle cx="239" cy="230" r="5" fill="#E5F1EC"/>
+<circle cx="255" cy="216" r="5" fill="#325970"/>
+<circle cx="255" cy="230" r="5" fill="#9FD0C4"/>
+<rect x="396" y="78" width="170" height="126" rx="12" fill="#E9EEF2" stroke="#C9D8BC" stroke-width="1" opacity="1"/>
+<path d="M508 78 h46 a12 12 0 0 1 12 12 v114 h-46 a12 12 0 0 1 -12 -12 z" fill="#0F1114"/>
+<rect x="406" y="90" width="94" height="40" rx="8" fill="#F7F9FB" opacity="1"/>
+<text x="414" y="106" font-size="11" fill="#212632" font-weight="bold" font-family="'PingFang SC', 'Hiragino Sans GB', system-ui, -apple-system, 'Segoe UI', sans-serif" text-anchor="start" opacity="1">黛青</text>
+<text x="414" y="121" font-size="9" fill="#5D4B86" font-weight="normal" font-family="'PingFang SC', 'Hiragino Sans GB', system-ui, -apple-system, 'Segoe UI', sans-serif" text-anchor="start" opacity="1">正文 Aa · 链接</text>
+<rect x="412" y="140" width="54" height="20" rx="5" fill="#5D6189" opacity="1"/>
+<text x="439" y="154" font-size="9" fill="#FFFFFF" font-weight="bold" font-family="'PingFang SC', 'Hiragino Sans GB', system-ui, -apple-system, 'Segoe UI', sans-serif" text-anchor="middle" opacity="1">按钮</text>
+<rect x="518" y="90" width="40" height="40" rx="8" fill="#171A1F" opacity="1"/>
+<text x="526" y="107" font-size="10" fill="#EBEEF3" font-weight="bold" font-family="'PingFang SC', 'Hiragino Sans GB', system-ui, -apple-system, 'Segoe UI', sans-serif" text-anchor="start" opacity="1">暗</text>
+<text x="526" y="122" font-size="9" fill="#BEC6D9" font-weight="normal" font-family="Menlo, Monaco, 'SF Mono', Consolas, monospace" text-anchor="start" opacity="1">Aa</text>
+<rect x="518" y="140" width="40" height="20" rx="5" fill="#B7BECD" opacity="1"/>
+<text x="538" y="154" font-size="9" fill="#1A1E24" font-weight="bold" font-family="Menlo, Monaco, 'SF Mono', Consolas, monospace" text-anchor="middle" opacity="1">Aa</text>
+<text x="406" y="188" font-size="10.5" fill="#1B2A16" font-weight="bold" font-family="'PingFang SC', 'Hiragino Sans GB', system-ui, -apple-system, 'Segoe UI', sans-serif" text-anchor="start" opacity="1">黛青 Slate</text>
+<text x="406" y="202" font-size="8.5" fill="#44573D" font-weight="normal" font-family="'PingFang SC', 'Hiragino Sans GB', system-ui, -apple-system, 'Segoe UI', sans-serif" text-anchor="start" opacity="1">Aa 正文 · 强调 · 边框</text>
+<circle cx="406" cy="216" r="5" fill="#5D6189"/>
+<circle cx="406" cy="230" r="5" fill="#B7BECD"/>
+<circle cx="422" cy="216" r="5" fill="#212632"/>
+<circle cx="422" cy="230" r="5" fill="#EBEEF3"/>
+<circle cx="438" cy="216" r="5" fill="#5D4B86"/>
+<circle cx="438" cy="230" r="5" fill="#BEC6D9"/>
+<rect x="579" y="78" width="170" height="126" rx="12" fill="#F4F4F0" stroke="#C9D8BC" stroke-width="1" opacity="1"/>
+<path d="M691 78 h46 a12 12 0 0 1 12 12 v114 h-46 a12 12 0 0 1 -12 -12 z" fill="#181814"/>
+<rect x="589" y="90" width="94" height="40" rx="8" fill="#FFFFFF" opacity="1"/>
+<text x="597" y="106" font-size="11" fill="#25271D" font-weight="bold" font-family="'PingFang SC', 'Hiragino Sans GB', system-ui, -apple-system, 'Segoe UI', sans-serif" text-anchor="start" opacity="1">茶白</text>
+<text x="597" y="121" font-size="9" fill="#425C3D" font-weight="normal" font-family="'PingFang SC', 'Hiragino Sans GB', system-ui, -apple-system, 'Segoe UI', sans-serif" text-anchor="start" opacity="1">正文 Aa · 链接</text>
+<rect x="595" y="140" width="54" height="20" rx="5" fill="#5D684F" opacity="1"/>
+<text x="622" y="154" font-size="9" fill="#FFFFFF" font-weight="bold" font-family="'PingFang SC', 'Hiragino Sans GB', system-ui, -apple-system, 'Segoe UI', sans-serif" text-anchor="middle" opacity="1">按钮</text>
+<rect x="701" y="90" width="40" height="40" rx="8" fill="#21221C" opacity="1"/>
+<text x="709" y="107" font-size="10" fill="#EEEFE8" font-weight="bold" font-family="'PingFang SC', 'Hiragino Sans GB', system-ui, -apple-system, 'Segoe UI', sans-serif" text-anchor="start" opacity="1">暗</text>
+<text x="709" y="122" font-size="9" fill="#C3C9B0" font-weight="normal" font-family="Menlo, Monaco, 'SF Mono', Consolas, monospace" text-anchor="start" opacity="1">Aa</text>
+<rect x="701" y="140" width="40" height="20" rx="5" fill="#BCC0AD" opacity="1"/>
+<text x="721" y="154" font-size="9" fill="#1D1E18" font-weight="bold" font-family="Menlo, Monaco, 'SF Mono', Consolas, monospace" text-anchor="middle" opacity="1">Aa</text>
+<text x="589" y="188" font-size="10.5" fill="#1B2A16" font-weight="bold" font-family="'PingFang SC', 'Hiragino Sans GB', system-ui, -apple-system, 'Segoe UI', sans-serif" text-anchor="start" opacity="1">茶白 Tea</text>
+<text x="589" y="202" font-size="8.5" fill="#44573D" font-weight="normal" font-family="'PingFang SC', 'Hiragino Sans GB', system-ui, -apple-system, 'Segoe UI', sans-serif" text-anchor="start" opacity="1">Aa 正文 · 强调 · 边框</text>
+<circle cx="589" cy="216" r="5" fill="#5D684F"/>
+<circle cx="589" cy="230" r="5" fill="#BCC0AD"/>
+<circle cx="605" cy="216" r="5" fill="#25271D"/>
+<circle cx="605" cy="230" r="5" fill="#EEEFE8"/>
+<circle cx="621" cy="216" r="5" fill="#425C3D"/>
+<circle cx="621" cy="230" r="5" fill="#C3C9B0"/>
+<rect x="762" y="78" width="170" height="126" rx="12" fill="#F0F2F0" stroke="#C9D8BC" stroke-width="1" opacity="1"/>
+<path d="M874 78 h46 a12 12 0 0 1 12 12 v114 h-46 a12 12 0 0 1 -12 -12 z" fill="#131514"/>
+<rect x="772" y="90" width="94" height="40" rx="8" fill="#FCFDFD" opacity="1"/>
+<text x="780" y="106" font-size="11" fill="#222724" font-weight="bold" font-family="'PingFang SC', 'Hiragino Sans GB', system-ui, -apple-system, 'Segoe UI', sans-serif" text-anchor="start" opacity="1">雾灰</text>
+<text x="780" y="121" font-size="9" fill="#485858" font-weight="normal" font-family="'PingFang SC', 'Hiragino Sans GB', system-ui, -apple-system, 'Segoe UI', sans-serif" text-anchor="start" opacity="1">正文 Aa · 链接</text>
+<rect x="778" y="140" width="54" height="20" rx="5" fill="#5A6762" opacity="1"/>
+<text x="805" y="154" font-size="9" fill="#FFFFFF" font-weight="bold" font-family="'PingFang SC', 'Hiragino Sans GB', system-ui, -apple-system, 'Segoe UI', sans-serif" text-anchor="middle" opacity="1">按钮</text>
+<rect x="884" y="90" width="40" height="40" rx="8" fill="#1C1F1D" opacity="1"/>
+<text x="892" y="107" font-size="10" fill="#ECEFED" font-weight="bold" font-family="'PingFang SC', 'Hiragino Sans GB', system-ui, -apple-system, 'Segoe UI', sans-serif" text-anchor="start" opacity="1">暗</text>
+<text x="892" y="122" font-size="9" fill="#BEC9C2" font-weight="normal" font-family="Menlo, Monaco, 'SF Mono', Consolas, monospace" text-anchor="start" opacity="1">Aa</text>
+<rect x="884" y="140" width="40" height="20" rx="5" fill="#B8C0BB" opacity="1"/>
+<text x="904" y="154" font-size="9" fill="#1B1E1C" font-weight="bold" font-family="Menlo, Monaco, 'SF Mono', Consolas, monospace" text-anchor="middle" opacity="1">Aa</text>
+<text x="772" y="188" font-size="10.5" fill="#1B2A16" font-weight="bold" font-family="'PingFang SC', 'Hiragino Sans GB', system-ui, -apple-system, 'Segoe UI', sans-serif" text-anchor="start" opacity="1">雾灰 Mist</text>
+<text x="772" y="202" font-size="8.5" fill="#44573D" font-weight="normal" font-family="'PingFang SC', 'Hiragino Sans GB', system-ui, -apple-system, 'Segoe UI', sans-serif" text-anchor="start" opacity="1">Aa 正文 · 强调 · 边框</text>
+<circle cx="772" cy="216" r="5" fill="#5A6762"/>
+<circle cx="772" cy="230" r="5" fill="#B8C0BB"/>
+<circle cx="788" cy="216" r="5" fill="#222724"/>
+<circle cx="788" cy="230" r="5" fill="#ECEFED"/>
+<circle cx="804" cy="216" r="5" fill="#485858"/>
+<circle cx="804" cy="230" r="5" fill="#BEC9C2"/>
+</svg>

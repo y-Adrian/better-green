@@ -1,0 +1,895 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>豆沙绿 · Better Green — DeepSeek Harness 主题插件</title>
+  <meta name="description" content="豆沙绿 Better Green：为 DeepSeek Harness 打造的护眼主题插件。5 套风格 × 浅深色共 10 款注册主题，165 个设计令牌，15,120 组对比度全部通过 WCAG AA，纯本地运行无网络请求。">
+  <meta name="theme-color" content="#F5F9F0">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://y-adrian.github.io/better-green/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Better Green">
+  <meta property="og:title" content="豆沙绿 · Better Green — DeepSeek Harness 主题插件">
+  <meta property="og:description" content="给长时间阅读与编码的双眼，留一片柔和的绿。10 款注册主题 · 165 个设计令牌 · WCAG AA 对比度保证。">
+  <meta property="og:url" content="https://y-adrian.github.io/better-green/">
+  <meta property="og:image" content="https://y-adrian.github.io/better-green/assets/og-preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="豆沙绿 · Better Green">
+  <meta name="twitter:description" content="DeepSeek Harness 护眼主题插件 · 5 套风格 × 浅深色 · WCAG AA">
+  <meta name="twitter:image" content="https://y-adrian.github.io/better-green/assets/og-preview.png">
+  <script>
+    (function () {
+      document.documentElement.classList.add('js');
+      try {
+        var saved = localStorage.getItem('bg-site-theme');
+        var theme = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.dataset.theme = theme;
+      } catch (e) {}
+    })();
+  </script>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #F5F9F0;
+      --bg-soft: #EDF5E6;
+      --surface: #FFFFFF;
+      --surface-2: #F6FAF2;
+      --text: #16210F;
+      --muted: #53634A;
+      --border: rgba(34, 61, 27, .13);
+      --brand: #3F6F3C;
+      --brand-strong: #2F5A2D;
+      --brand-soft: #E0EED6;
+      --accent: #79A96A;
+      --on-brand: #FFFFFF;
+      --shadow: 0 28px 70px -32px rgba(29, 55, 24, .32);
+      --shadow-sm: 0 10px 28px -16px rgba(29, 55, 24, .25);
+      --header-bg: rgba(245, 249, 240, .78);
+      --code-bg: #0E150D;
+      --code-fg: #DCEAD3;
+      --code-border: rgba(220, 234, 211, .14);
+      --radius: 22px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Segoe UI", Roboto, "Noto Sans SC", sans-serif;
+      --font-mono: ui-monospace, "SF Mono", "SFMono-Regular", Menlo, Consolas, monospace;
+    }
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #0D120C;
+      --bg-soft: #11190F;
+      --surface: #161E14;
+      --surface-2: #1B2618;
+      --text: #EAF3E4;
+      --muted: #A5B89D;
+      --border: rgba(200, 230, 185, .13);
+      --brand: #A8C79B;
+      --brand-strong: #C4DDB7;
+      --brand-soft: #1D2B19;
+      --accent: #86B47A;
+      --on-brand: #142010;
+      --shadow: 0 30px 80px -30px rgba(0, 0, 0, .7);
+      --shadow-sm: 0 10px 28px -16px rgba(0, 0, 0, .55);
+      --header-bg: rgba(13, 18, 12, .78);
+      --code-bg: #090E08;
+      --code-fg: #DCEAD3;
+      --code-border: rgba(220, 234, 211, .12);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 84px; -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      color: var(--text);
+      background:
+        radial-gradient(1100px 560px at 86% -8%, color-mix(in srgb, var(--accent) 20%, transparent), transparent 62%),
+        radial-gradient(900px 520px at -8% 22%, color-mix(in srgb, var(--brand) 12%, transparent), transparent 58%),
+        var(--bg);
+      background-attachment: fixed;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; }
+    button { font: inherit; color: inherit; cursor: pointer; }
+    h1, h2, h3, h4, p { margin: 0; }
+    code, pre { font-family: var(--font-mono); }
+    ::selection { background: color-mix(in srgb, var(--accent) 42%, transparent); }
+    :focus-visible { outline: 3px solid color-mix(in srgb, var(--brand) 65%, transparent); outline-offset: 3px; border-radius: 8px; }
+    .skip-link {
+      position: absolute; left: 16px; top: -60px; z-index: 100;
+      background: var(--brand); color: var(--on-brand); padding: 10px 16px; border-radius: 10px;
+      text-decoration: none; font-weight: 600; transition: top .2s ease;
+    }
+    .skip-link:focus { top: 12px; }
+    .container { width: min(1160px, calc(100% - 40px)); margin: 0 auto; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+    /* Header */
+    .site-header {
+      position: sticky; top: 0; z-index: 60;
+      background: var(--header-bg);
+      -webkit-backdrop-filter: saturate(1.4) blur(18px);
+      backdrop-filter: saturate(1.4) blur(18px);
+      border-bottom: 1px solid transparent;
+      transition: border-color .25s ease, background .25s ease;
+    }
+    .site-header.scrolled { border-bottom-color: var(--border); }
+    .header-inner { display: flex; align-items: center; gap: 22px; height: 68px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 750; letter-spacing: -.01em; font-size: 17px; white-space: nowrap; }
+    .brand img { width: 32px; height: 32px; padding: 3px; border-radius: 10px; background: var(--brand-soft); }
+    .brand .brand-en { color: var(--muted); font-weight: 550; font-size: 14px; letter-spacing: 0; }
+    .site-nav { display: flex; align-items: center; gap: 4px; margin-left: 8px; }
+    .site-nav a {
+      text-decoration: none; font-size: 14px; font-weight: 550; color: var(--muted);
+      padding: 8px 12px; border-radius: 10px; transition: color .2s ease, background .2s ease; white-space: nowrap;
+    }
+    .site-nav a:hover { color: var(--text); background: color-mix(in srgb, var(--brand) 9%, transparent); }
+    .header-actions { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+    .icon-btn {
+      display: inline-grid; place-items: center; width: 38px; height: 38px; border-radius: 11px;
+      border: 1px solid var(--border); background: color-mix(in srgb, var(--surface) 72%, transparent);
+      color: var(--text); text-decoration: none; transition: transform .2s ease, border-color .2s ease, background .2s ease;
+    }
+    .icon-btn:hover { transform: translateY(-1px); border-color: color-mix(in srgb, var(--brand) 45%, var(--border)); background: var(--surface); }
+    .icon-btn svg { width: 18px; height: 18px; }
+    .lang-btn {
+      height: 38px; padding: 0 12px; border-radius: 11px; border: 1px solid var(--border);
+      background: color-mix(in srgb, var(--surface) 72%, transparent); font-size: 13px; font-weight: 650; letter-spacing: .02em;
+      min-width: 48px; transition: transform .2s ease, border-color .2s ease, background .2s ease;
+    }
+    .lang-btn:hover { transform: translateY(-1px); border-color: color-mix(in srgb, var(--brand) 45%, var(--border)); background: var(--surface); }
+    .sun { display: none; }
+    html[data-theme="dark"] .sun { display: block; }
+    html[data-theme="dark"] .moon { display: none; }
+    .menu-btn { display: none; }
+
+    /* Shared */
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 12px; font-weight: 750; letter-spacing: .14em; text-transform: uppercase; color: var(--brand);
+    }
+    .eyebrow::before { content: ""; width: 18px; height: 1.5px; background: currentColor; border-radius: 2px; }
+    .section { padding: 88px 0; }
+    .section-head { max-width: 700px; margin-bottom: 40px; }
+    .section-head h2 { margin: 12px 0 14px; font-size: clamp(30px, 4vw, 44px); line-height: 1.12; letter-spacing: -.035em; font-weight: 800; }
+    .section-head p { color: var(--muted); font-size: 16.5px; line-height: 1.75; }
+    .js .reveal { opacity: 0; transform: translateY(18px); }
+    .js .reveal.visible { opacity: 1; transform: none; transition: opacity .75s cubic-bezier(.2,.7,.2,1), transform .75s cubic-bezier(.2,.7,.2,1); transition-delay: var(--delay, 0ms); }
+
+    /* Hero */
+    .hero { padding: 76px 0 58px; overflow: hidden; }
+    .hero-inner { display: grid; grid-template-columns: 1.02fr .98fr; gap: 56px; align-items: center; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 9px; padding: 6px 13px 6px 10px; border-radius: 999px;
+      border: 1px solid var(--border); background: color-mix(in srgb, var(--surface) 74%, transparent);
+      font-size: 12.5px; font-weight: 600; color: var(--muted); letter-spacing: .01em;
+    }
+    .pill .dot { width: 7px; height: 7px; border-radius: 50%; background: #4E8B47; box-shadow: 0 0 0 4px color-mix(in srgb, #4E8B47 20%, transparent); }
+    .hero h1 { margin: 22px 0 0; line-height: 1; letter-spacing: -.045em; font-weight: 850; }
+    .hero h1 .cn {
+      display: block; font-size: clamp(58px, 8.2vw, 96px);
+      background: linear-gradient(135deg, var(--text) 12%, var(--brand) 88%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    html[data-theme="dark"] .hero h1 .cn { background: linear-gradient(135deg, #F2F9ED 10%, #A8C79B 90%); -webkit-background-clip: text; background-clip: text; }
+    .hero h1 .en {
+      display: block; margin-top: 12px; font-size: clamp(18px, 2.3vw, 25px); font-weight: 650;
+      letter-spacing: .02em; color: var(--muted); line-height: 1.3;
+    }
+    .hero .lead { margin-top: 24px; font-size: clamp(18px, 2vw, 21px); font-weight: 600; line-height: 1.55; letter-spacing: -.01em; max-width: 30em; }
+    .hero .desc { margin-top: 14px; font-size: 15.8px; line-height: 1.8; color: var(--muted); max-width: 34em; }
+    .hero-actions { margin-top: 30px; display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 9px; height: 50px; padding: 0 22px;
+      border-radius: 14px; font-size: 15px; font-weight: 650; text-decoration: none; border: 1px solid transparent;
+      transition: transform .2s ease, box-shadow .2s ease, background .2s ease, border-color .2s ease;
+    }
+    .btn svg { width: 17px; height: 17px; }
+    .btn-primary { background: var(--brand); color: var(--on-brand); box-shadow: 0 14px 28px -14px color-mix(in srgb, var(--brand) 75%, transparent); }
+    .btn-primary:hover { transform: translateY(-2px); background: var(--brand-strong); }
+    .btn-ghost { background: color-mix(in srgb, var(--surface) 78%, transparent); border-color: var(--border); color: var(--text); }
+    .btn-ghost:hover { transform: translateY(-2px); border-color: color-mix(in srgb, var(--brand) 45%, var(--border)); background: var(--surface); }
+    .hero-trust { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 8px 18px; color: var(--muted); font-size: 13px; font-weight: 550; }
+    .hero-trust span { display: inline-flex; align-items: center; gap: 7px; }
+    .hero-trust svg { width: 14px; height: 14px; color: var(--brand); }
+
+    .hero-visual { position: relative; min-width: 0; }
+    .hero-visual::before {
+      content: ""; position: absolute; inset: -12% -10% -16% -10%; z-index: 0; pointer-events: none;
+      background: radial-gradient(closest-side, color-mix(in srgb, var(--accent) 30%, transparent), transparent 72%);
+      filter: blur(12px);
+    }
+    .browser-card {
+      position: relative; z-index: 1; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 24px; padding: 10px; box-shadow: var(--shadow);
+    }
+    .browser-bar { display: flex; align-items: center; gap: 6px; height: 34px; padding: 0 8px; }
+    .browser-bar i { width: 10px; height: 10px; border-radius: 50%; background: #E0E7DA; }
+    .browser-bar i:nth-child(1) { background: #F08A7E; }
+    .browser-bar i:nth-child(2) { background: #EFCB74; }
+    .browser-bar i:nth-child(3) { background: #86C585; }
+    .browser-bar span { flex: 1; text-align: center; font-size: 11.5px; color: var(--muted); font-family: var(--font-mono); padding-right: 34px; }
+    .browser-card img { width: 100%; height: auto; border-radius: 15px; border: 1px solid var(--border); background: #F4F8EF; }
+    .float-badge {
+      position: absolute; z-index: 2; display: inline-flex; align-items: center; gap: 9px;
+      padding: 10px 14px; border-radius: 14px; background: color-mix(in srgb, var(--surface) 88%, transparent);
+      border: 1px solid var(--border); box-shadow: var(--shadow-sm);
+      -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+      font-size: 12.5px; font-weight: 650; white-space: nowrap;
+      animation: floaty 6s ease-in-out infinite alternate;
+    }
+    .float-badge svg { width: 16px; height: 16px; color: var(--brand); }
+    .float-badge.aa { left: -18px; bottom: 26px; }
+    .float-badge.themes { right: -10px; top: -16px; animation-delay: -3s; }
+    .float-badge small { display: block; font-size: 10.5px; font-weight: 550; color: var(--muted); margin-top: -1px; }
+    @keyframes floaty { from { transform: translateY(-3px); } to { transform: translateY(4px); } }
+
+    /* Stats */
+    .stats { padding: 6px 0 0; }
+    .stats-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      background: color-mix(in srgb, var(--surface) 86%, transparent); border: 1px solid var(--border);
+      border-radius: 24px; box-shadow: var(--shadow-sm); overflow: hidden;
+    }
+    .stat { padding: 26px 26px 24px; position: relative; }
+    .stat + .stat::before { content: ""; position: absolute; left: 0; top: 26px; bottom: 26px; width: 1px; background: var(--border); }
+    .stat strong { display: block; font-size: clamp(28px, 3.4vw, 36px); line-height: 1.1; letter-spacing: -.035em; font-weight: 800; color: var(--text); font-variant-numeric: tabular-nums; }
+    .stat strong em { font-style: normal; color: var(--brand); }
+    .stat span { display: block; margin-top: 7px; color: var(--muted); font-size: 13px; font-weight: 550; }
+
+    /* Styles */
+    .style-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
+    .style-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 11px;
+      transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+    }
+    .style-card:hover { transform: translateY(-4px); border-color: color-mix(in srgb, var(--brand) 40%, var(--border)); box-shadow: var(--shadow-sm); }
+    .style-preview { display: grid; grid-template-columns: 1fr 1fr; border-radius: 14px; overflow: hidden; height: 132px; border: 1px solid var(--border); }
+    .mini { display: flex; flex-direction: column; gap: 6px; padding: 13px 11px; min-width: 0; }
+    .mini.light { background: var(--lbg); color: var(--lfg); }
+    .mini.dark { background: var(--dbg); color: var(--dfg); }
+    .mini-top { display: flex; align-items: center; gap: 4px; margin-bottom: 5px; }
+    .mini-top i { width: 4px; height: 4px; border-radius: 50%; background: currentColor; opacity: .32; }
+    .mini-top b { margin-left: auto; width: 14px; height: 4px; border-radius: 4px; background: var(--lbtn, var(--dbtn)); opacity: .9; }
+    .mini-line { height: 4.5px; border-radius: 4px; background: currentColor; opacity: .74; }
+    .mini-line.w95 { width: 95%; } .mini-line.w75 { width: 75%; } .mini-line.w55 { width: 55%; opacity: .42; }
+    .mini-card { margin-top: auto; height: 34px; border-radius: 8px; background: var(--lcard, transparent); border: 1px solid currentColor; border-color: color-mix(in srgb, currentColor 15%, transparent); padding: 7px 7px; display: flex; flex-direction: column; gap: 5px; }
+    .mini.light .mini-card { background: var(--lcard); }
+    .mini.dark .mini-card { background: var(--dcard); }
+    .mini-btn { align-self: flex-start; margin-top: 2px; display: inline-flex; align-items: center; justify-content: center; height: 16px; padding: 0 9px; border-radius: 6px; background: var(--lbtn); color: var(--lbtn-fg); font-size: 9.5px; font-weight: 750; letter-spacing: .02em; line-height: 1; }
+    .mini.dark .mini-top b { background: var(--dbtn); }
+    .mini.dark .mini-btn { background: var(--dbtn); color: var(--dbtn-fg); }
+    .style-meta { padding: 13px 5px 5px; }
+    .style-meta h3 { display: flex; align-items: baseline; gap: 7px; font-size: 15.5px; font-weight: 750; letter-spacing: -.01em; }
+    .style-meta h3 span { color: var(--muted); font-size: 11.5px; font-weight: 600; letter-spacing: .02em; }
+    .swatches { display: flex; gap: 5px; margin-top: 10px; }
+    .swatches i { width: 15px; height: 15px; border-radius: 50%; background: var(--sw); border: 1px solid color-mix(in srgb, var(--text) 16%, transparent); }
+    .style-note { margin-top: 20px; color: var(--muted); font-size: 13px; display: flex; align-items: center; gap: 8px; }
+    .style-note svg { width: 15px; height: 15px; color: var(--brand); flex: none; }
+
+    /* Features */
+    .features { background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--bg-soft) 70%, transparent) 18%, color-mix(in srgb, var(--bg-soft) 70%, transparent) 82%, transparent); }
+    .feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .feature-card {
+      background: color-mix(in srgb, var(--surface) 88%, transparent); border: 1px solid var(--border); border-radius: 22px; padding: 26px 24px 24px;
+      transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+    }
+    .feature-card:hover { transform: translateY(-3px); border-color: color-mix(in srgb, var(--brand) 35%, var(--border)); box-shadow: var(--shadow-sm); }
+    .feature-icon { display: inline-grid; place-items: center; width: 42px; height: 42px; border-radius: 13px; background: var(--brand-soft); color: var(--brand); margin-bottom: 18px; }
+    .feature-icon svg { width: 21px; height: 21px; }
+    .feature-card h3 { font-size: 17px; font-weight: 750; letter-spacing: -.015em; margin-bottom: 8px; }
+    .feature-card p { color: var(--muted); font-size: 14.5px; line-height: 1.75; }
+    .feature-card code { font-size: 12.5px; padding: 1px 5px; border-radius: 5px; background: var(--brand-soft); color: var(--brand-strong); }
+    html[data-theme="dark"] .feature-card code { color: var(--brand); }
+
+    /* Install */
+    .install-card {
+      position: relative; overflow: hidden; background: var(--surface); border: 1px solid var(--border); border-radius: 32px;
+      padding: clamp(28px, 4.6vw, 54px); box-shadow: var(--shadow-sm);
+      display: grid; grid-template-columns: 1.08fr .92fr; gap: clamp(28px, 4vw, 52px); align-items: start;
+    }
+    .install-card::before {
+      content: ""; position: absolute; width: 420px; height: 420px; right: -140px; top: -220px; border-radius: 50%;
+      background: radial-gradient(closest-side, color-mix(in srgb, var(--accent) 26%, transparent), transparent 75%); pointer-events: none;
+    }
+    .install-copy, .steps { position: relative; z-index: 1; }
+    .install-copy h2 { margin: 12px 0 14px; font-size: clamp(30px, 3.6vw, 42px); line-height: 1.14; letter-spacing: -.035em; font-weight: 800; }
+    .install-copy > p { color: var(--muted); font-size: 16px; line-height: 1.75; max-width: 36em; }
+    .command-box {
+      margin-top: 26px; display: flex; align-items: center; gap: 12px; padding: 14px 14px 14px 18px;
+      background: var(--code-bg); color: var(--code-fg); border: 1px solid var(--code-border); border-radius: 16px;
+      box-shadow: 0 18px 36px -24px rgba(0, 0, 0, .6); min-width: 0;
+    }
+    .command-box .prompt { color: #86B47A; font-family: var(--font-mono); font-size: 15px; user-select: none; flex: none; }
+    .command-box code { font-size: 14.5px; letter-spacing: -.01em; flex: 1; min-width: 0; overflow-x: auto; white-space: nowrap; padding: 3px 0; scrollbar-width: none; }
+    .copy-btn {
+      flex: none; display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 12px; border-radius: 10px;
+      border: 1px solid rgba(220, 234, 211, .18); background: rgba(255, 255, 255, .08); color: #E8F3E1;
+      font-size: 12.5px; font-weight: 600; transition: background .2s ease, transform .2s ease;
+    }
+    .copy-btn:hover { background: rgba(255, 255, 255, .15); }
+    .copy-btn:active { transform: scale(.97); }
+    .copy-btn svg { width: 15px; height: 15px; }
+    .copy-btn.copied { background: #3F6F3C; color: #fff; border-color: transparent; }
+    .install-alt { margin-top: 14px; font-size: 13.5px; color: var(--muted); line-height: 1.7; }
+    .kbd { font-family: var(--font-mono); font-size: 12px; padding: 2px 6px; border-radius: 6px; background: var(--surface-2); border: 1px solid var(--border); color: var(--text); }
+    .install-links { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 10px; }
+    .link-pill {
+      display: inline-flex; align-items: center; gap: 7px; padding: 8px 13px; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--surface-2); text-decoration: none; font-size: 13px; font-weight: 600; color: var(--text);
+      transition: border-color .2s ease, transform .2s ease;
+    }
+    .link-pill:hover { border-color: color-mix(in srgb, var(--brand) 45%, var(--border)); transform: translateY(-1px); }
+    .link-pill svg { width: 14px; height: 14px; color: var(--brand); }
+    .steps { background: var(--surface-2); border: 1px solid var(--border); border-radius: 22px; padding: 24px 24px 22px; }
+    .steps h3 { font-size: 15px; font-weight: 750; letter-spacing: -.01em; margin-bottom: 16px; display: flex; align-items: center; gap: 8px; }
+    .steps h3 svg { width: 17px; height: 17px; color: var(--brand); }
+    .steps ol { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 15px; counter-reset: step; }
+    .steps li { counter-increment: step; display: flex; gap: 12px; font-size: 14px; line-height: 1.65; color: var(--muted); }
+    .steps li::before {
+      content: counter(step); flex: none; width: 24px; height: 24px; border-radius: 8px; display: grid; place-items: center;
+      background: var(--brand-soft); color: var(--brand-strong); font-size: 12px; font-weight: 750; margin-top: 1px;
+    }
+    html[data-theme="dark"] .steps li::before { color: var(--brand); }
+    .steps li strong { color: var(--text); font-weight: 650; }
+    .steps-foot { margin-top: 18px; padding-top: 16px; border-top: 1px dashed var(--border); font-size: 12.5px; color: var(--muted); display: flex; align-items: center; gap: 8px; }
+    .steps-foot svg { width: 15px; height: 15px; color: var(--brand); flex: none; }
+
+    /* Terminal */
+    .terminal-card {
+      display: grid; grid-template-columns: 1.04fr .96fr; gap: clamp(28px, 4vw, 50px); align-items: center;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 30px; padding: clamp(22px, 3.4vw, 38px); box-shadow: var(--shadow-sm);
+    }
+    .terminal-shot { border-radius: 20px; overflow: hidden; border: 1px solid var(--border); background: #EAF1E1; box-shadow: var(--shadow-sm); }
+    .terminal-shot img { width: 100%; height: auto; }
+    .terminal-copy h2 { margin: 12px 0 14px; font-size: clamp(27px, 3.2vw, 38px); line-height: 1.15; letter-spacing: -.035em; font-weight: 800; }
+    .terminal-copy > p { color: var(--muted); font-size: 15.5px; line-height: 1.75; }
+    .downloads { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 22px; }
+    .download-link {
+      display: flex; align-items: center; gap: 11px; padding: 12px 13px; border-radius: 14px; text-decoration: none;
+      background: var(--surface-2); border: 1px solid var(--border); transition: border-color .2s ease, transform .2s ease, background .2s ease; min-width: 0;
+    }
+    .download-link:hover { border-color: color-mix(in srgb, var(--brand) 45%, var(--border)); transform: translateY(-2px); background: var(--surface); }
+    .download-link .dl-icon { flex: none; width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; background: var(--brand-soft); color: var(--brand); }
+    .download-link .dl-icon svg { width: 17px; height: 17px; }
+    .download-link strong { display: block; font-size: 13.5px; font-weight: 650; letter-spacing: -.01em; }
+    .download-link small { display: block; color: var(--muted); font-size: 11.5px; margin-top: 1px; }
+    .terminal-tip { margin-top: 18px; display: flex; gap: 9px; align-items: flex-start; font-size: 13px; color: var(--muted); line-height: 1.65; }
+    .terminal-tip svg { width: 16px; height: 16px; color: var(--brand); flex: none; margin-top: 2px; }
+
+    /* Footer */
+    .site-footer { margin-top: 36px; padding: 54px 0 30px; border-top: 1px solid var(--border); background: color-mix(in srgb, var(--bg-soft) 68%, transparent); }
+    .footer-grid { display: grid; grid-template-columns: 1.7fr 1fr 1fr 1fr; gap: 32px; }
+    .footer-brand .brand { margin-bottom: 14px; }
+    .footer-brand p { color: var(--muted); font-size: 13.5px; line-height: 1.75; max-width: 320px; }
+    .footer-col h4 { font-size: 11.5px; text-transform: uppercase; letter-spacing: .12em; color: var(--muted); margin: 4px 0 14px; font-weight: 750; }
+    .footer-col ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 9px; }
+    .footer-col a { text-decoration: none; color: var(--text); font-size: 13.5px; font-weight: 550; transition: color .2s ease; }
+    .footer-col a:hover { color: var(--brand); }
+    .footer-bottom { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 12px 20px; flex-wrap: wrap; color: var(--muted); font-size: 12.5px; }
+    .footer-bottom .dot-sep { opacity: .45; margin: 0 6px; }
+
+    .toast {
+      position: fixed; left: 50%; bottom: 28px; transform: translate(-50%, 16px); z-index: 90; opacity: 0; pointer-events: none;
+      background: var(--text); color: var(--bg); padding: 10px 18px; border-radius: 999px; font-size: 13px; font-weight: 600;
+      box-shadow: var(--shadow-sm); transition: opacity .25s ease, transform .25s ease;
+    }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    /* Responsive */
+    @media (max-width: 1040px) {
+      .style-grid { grid-template-columns: repeat(3, 1fr); }
+      .feature-grid { grid-template-columns: repeat(2, 1fr); }
+      .header-inner { gap: 12px; }
+      .site-nav { gap: 0; margin-left: 0; }
+      .site-nav a { padding: 8px 9px; font-size: 13.5px; }
+      .brand .brand-en { display: none; }
+    }
+    @media (max-width: 880px) {
+      .menu-btn { display: inline-grid; }
+      .site-nav {
+        position: absolute; left: 20px; right: 20px; top: 62px; flex-direction: column; align-items: stretch; gap: 4px;
+        background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 10px;
+        box-shadow: var(--shadow); opacity: 0; visibility: hidden; transform: translateY(-8px); transition: opacity .2s ease, transform .2s ease, visibility .2s;
+      }
+      .site-nav.open { opacity: 1; visibility: visible; transform: none; }
+      .site-nav a { padding: 11px 14px; font-size: 14.5px; }
+      .hero { padding: 44px 0 46px; }
+      .hero-inner { grid-template-columns: 1fr; gap: 46px; }
+      .hero-copy { max-width: 640px; }
+      .hero-visual { max-width: 640px; }
+      .float-badge.aa { left: -6px; bottom: 18px; }
+      .float-badge.themes { right: -4px; top: -14px; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .stat:nth-child(3)::before, .stat:nth-child(odd)::before { display: none; }
+      .stat:nth-child(n+3) { border-top: 1px solid var(--border); }
+      .stat:nth-child(even)::before { display: block; }
+      .install-card, .terminal-card { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 28px; }
+      .footer-brand { grid-column: 1 / -1; }
+    }
+    @media (max-width: 640px) {
+      .container { width: min(100% - 32px, 1160px); }
+      .section { padding: 64px 0; }
+      .hero { padding-top: 36px; }
+      .hero h1 .cn { font-size: clamp(54px, 16vw, 76px); }
+      .hero-actions .btn { flex: 1 1 auto; }
+      .style-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+      .style-card:last-child { grid-column: 1 / -1; max-width: calc(50% - 6px); }
+      .feature-grid { grid-template-columns: 1fr; gap: 14px; }
+      .float-badge { font-size: 11.5px; padding: 8px 11px; }
+      .float-badge.themes { top: -12px; right: 4px; }
+      .float-badge.aa { left: 4px; bottom: -14px; }
+      .stats-grid { border-radius: 20px; }
+      .stat { padding: 20px 18px; }
+      .downloads { grid-template-columns: 1fr; }
+      .install-card { border-radius: 24px; }
+      .terminal-card { border-radius: 24px; }
+      .command-box { padding: 12px 10px 12px 14px; gap: 8px; }
+      .command-box code { font-size: 12.8px; }
+      .copy-btn { height: 34px; padding: 0 10px; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .footer-bottom { flex-direction: column; align-items: flex-start; }
+    }
+    @media (max-width: 400px) {
+      .style-grid { grid-template-columns: 1fr; }
+      .style-card:last-child { max-width: none; }
+      .brand span.brand-name { font-size: 15px; }
+      .lang-btn { min-width: 42px; padding: 0 9px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+      .js .reveal { opacity: 1 !important; transform: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-en="Skip to content">跳到主要内容</a>
+
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="豆沙绿 Better Green">
+        <img src="assets/icon.svg" alt="" width="32" height="32">
+        <span class="brand-name">豆沙绿</span>
+        <span class="brand-en">Better Green</span>
+      </a>
+      <nav class="site-nav" id="siteNav" aria-label="主导航" data-en-aria="Primary navigation">
+        <a href="#styles" data-en="Styles">风格</a>
+        <a href="#features" data-en="Features">特性</a>
+        <a href="#install" data-en="Install">安装</a>
+        <a href="#terminal" data-en="Terminal">终端</a>
+      </nav>
+      <div class="header-actions">
+        <a class="icon-btn" href="https://github.com/y-Adrian/better-green" target="_blank" rel="noopener noreferrer" aria-label="在 GitHub 查看源码" data-en-aria="View source on GitHub">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2.2c-3.2.7-3.88-1.36-3.88-1.36-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.09 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a10.9 10.9 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+        </a>
+        <button class="lang-btn" id="langToggle" type="button" aria-label="Switch to English">EN</button>
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="切换深色模式">
+          <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.6 8.6 0 0 1 9.8 3.5a8.7 8.7 0 1 0 10.7 10.7Z"/></svg>
+          <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg>
+        </button>
+        <button class="icon-btn menu-btn" id="menuToggle" type="button" aria-label="打开导航菜单" aria-expanded="false" aria-controls="siteNav" data-en-aria="Open navigation menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <span class="pill"><i class="dot" aria-hidden="true"></i><span data-en="v0.3.1 · Theme plugin for DeepSeek Harness">v0.3.1 · DeepSeek Harness 主题插件</span></span>
+          <h1>
+            <span class="cn">豆沙绿</span>
+            <span class="en">Better Green</span>
+          </h1>
+          <p class="lead" data-en="A soft patch of green for your long reading and coding sessions.">给长时间阅读与编码的双眼，留一片柔和的绿。</p>
+          <p class="desc" data-en="A first-party-quality theme bundle for the DeepSeek Harness Web GUI: five calm styles, each with light and dark variants — ten natively registered themes, 165 design tokens, and every contrast pair verified to WCAG AA. Fully local, zero network requests.">为 DeepSeek Harness Web GUI 打造的高完成度护眼主题：五套沉静风格，各自拥有浅色与深色两个版本——10 款原生注册主题、165 个设计令牌，全部文字与背景对比度通过 WCAG AA 校验。纯本地运行，不发起任何网络请求。</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#install">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M5 20h14"/></svg>
+              <span data-en="Install the plugin">安装插件</span>
+            </a>
+            <a class="btn btn-ghost" href="https://github.com/y-Adrian/better-green" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2.2c-3.2.7-3.88-1.36-3.88-1.36-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.09 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a10.9 10.9 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+              <span data-en="View on GitHub">GitHub 仓库</span>
+            </a>
+          </div>
+          <div class="hero-trust">
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span data-en="MIT licensed">MIT 开源许可</span></span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span data-en="100% local · no telemetry">100% 本地 · 无遥测</span></span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span data-en="DSH ^0.4.0-rc.2">兼容 DSH ^0.4.0-rc.2</span></span>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="float-badge themes" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r="1"/><circle cx="17.5" cy="10.5" r="1"/><circle cx="8.5" cy="7.5" r="1"/><circle cx="6.5" cy="12.5" r="1"/><path d="M12 2a10 10 0 1 0 0 20c1.2 0 2-.8 2-1.8 0-.6-.3-1-.6-1.4-.3-.4-.6-.8-.6-1.3 0-1 .8-1.8 1.8-1.8H17a5 5 0 0 0 5-5C22 5.8 17.5 2 12 2Z"/></svg>
+            <span><span data-en="10 registered themes">10 款注册主题</span><small data-en="5 styles × light / dark">5 套风格 × 浅深色</small></span>
+          </div>
+          <figure class="browser-card">
+            <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>better-green · light &amp; dark</span></div>
+            <img src="assets/preview.svg" width="960" height="600" alt="豆沙绿 Better Green 在浅色与深色模式下的界面预览" data-en-alt="Bean Green Better Green light and dark interface preview">
+          </figure>
+          <div class="float-badge aa" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v5.2c0 4.5 3.2 8.4 7.5 9.8 4.3-1.4 7.5-5.3 7.5-9.8V6L12 3Z"/><path d="m8.7 12.2 2.2 2.2 4.4-4.4"/></svg>
+            <span>WCAG AA<small data-en="15,120 pairs · min 4.58:1">15,120 组 · 最低 4.58:1</small></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats" aria-label="核心数据" data-en-aria="Key numbers">
+      <div class="container">
+        <div class="stats-grid reveal">
+          <div class="stat"><strong>5</strong><span data-en="hand-tuned styles">套沉静风格</span></div>
+          <div class="stat"><strong>10</strong><span data-en="natively registered themes">款原生注册主题</span></div>
+          <div class="stat"><strong>15,120</strong><span data-en="contrast pairs checked">组对比度校验</span></div>
+          <div class="stat"><strong>21</strong><span data-en="automated tests">项自动化测试</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="styles">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow" data-en="STYLES">风格</span>
+          <h2 data-en="Five styles, one calm family.">五套风格，同一种沉静气质</h2>
+          <p data-en="Each style registers its own light and dark theme through ctx.theme.register(). Pick a mood from the settings gallery — the whole workspace redraws instantly, and every hue keeps the same contrast guarantee.">每套风格都通过 <code>ctx.theme.register()</code> 注册独立的浅色与深色主题。在设置页的风格画廊里点选一种心情，整个工作区立即重绘；无论色相如何变化，对比度保证始终不变。</p>
+        </div>
+        <div class="style-grid">
+          <article class="style-card reveal" style="--lbg:#ECF3E4;--lfg:#1B2A16;--lbtn:#3F6F3C;--lbtn-fg:#FFFFFF;--lcard:#FAFDF7;--dbg:#10150E;--dfg:#E8F1E2;--dbtn:#A8C79B;--dbtn-fg:#182013;--dcard:#181F14;--delay:0ms">
+            <div class="style-preview" aria-hidden="true">
+              <div class="mini light"><div class="mini-top"><i></i><i></i><i></i><b></b></div><span class="mini-line w95"></span><span class="mini-line w75"></span><span class="mini-line w55"></span><div class="mini-card"><span class="mini-line w75"></span><span class="mini-btn">Aa</span></div></div>
+              <div class="mini dark"><div class="mini-top"><i></i><i></i><i></i><b></b></div><span class="mini-line w95"></span><span class="mini-line w75"></span><span class="mini-line w55"></span><div class="mini-card"><span class="mini-line w75"></span><span class="mini-btn">Aa</span></div></div>
+            </div>
+            <div class="style-meta"><h3>豆沙绿 <span>Bean Green</span></h3><div class="swatches" aria-hidden="true"><i style="--sw:#ECF3E4"></i><i style="--sw:#3F6F3C"></i><i style="--sw:#10150E"></i><i style="--sw:#A8C79B"></i></div></div>
+          </article>
+          <article class="style-card reveal" style="--lbg:#EAF5F0;--lfg:#182926;--lbtn:#406C6A;--lbtn-fg:#FFFFFF;--lcard:#FCFEFD;--dbg:#101716;--dfg:#E5F1EC;--dbtn:#A1C6BC;--dbtn-fg:#15201C;--dcard:#17211E;--delay:70ms">
+            <div class="style-preview" aria-hidden="true">
+              <div class="mini light"><div class="mini-top"><i></i><i></i><i></i><b></b></div><span class="mini-line w95"></span><span class="mini-line w75"></span><span class="mini-line w55"></span><div class="mini-card"><span class="mini-line w75"></span><span class="mini-btn">Aa</span></div></div>
+              <div class="mini dark"><div class="mini-top"><i></i><i></i><i></i><b></b></div><span class="mini-line w95"></span><span class="mini-line w75"></span><span class="mini-line w55"></span><div class="mini-card"><span class="mini-line w75"></span><span class="mini-btn">Aa</span></div></div>
+            </div>
+            <div class="style-meta"><h3>青瓷 <span>Celadon</span></h3><div class="swatches" aria-hidden="true"><i style="--sw:#EAF5F0"></i><i style="--sw:#406C6A"></i><i style="--sw:#101716"></i><i style="--sw:#A1C6BC"></i></div></div>
+          </article>
+          <article class="style-card reveal" style="--lbg:#E9EEF2;--lfg:#212632;--lbtn:#5D6189;--lbtn-fg:#FFFFFF;--lcard:#F7F9FB;--dbg:#0F1114;--dfg:#EBEEF3;--dbtn:#B7BECD;--dbtn-fg:#1A1E24;--dcard:#171A1F;--delay:140ms">
+            <div class="style-preview" aria-hidden="true">
+              <div class="mini light"><div class="mini-top"><i></i><i></i><i></i><b></b></div><span class="mini-line w95"></span><span class="mini-line w75"></span><span class="mini-line w55"></span><div class="mini-card"><span class="mini-line w75"></span><span class="mini-btn">Aa</span></div></div>
+              <div class="mini dark"><div class="mini-top"><i></i><i></i><i></i><b></b></div><span class="mini-line w95"></span><span class="mini-line w75"></span><span class="mini-line w55"></span><div class="mini-card"><span class="mini-line w75"></span><span class="mini-btn">Aa</span></div></div>
+            </div>
+            <div class="style-meta"><h3>黛青 <span>Slate</span></h3><div class="swatches" aria-hidden="true"><i style="--sw:#E9EEF2"></i><i style="--sw:#5D6189"></i><i style="--sw:#0F1114"></i><i style="--sw:#B7BECD"></i></div></div>
+          </article>
+          <article class="style-card reveal" style="--lbg:#F4F4F0;--lfg:#25271D;--lbtn:#5D684F;--lbtn-fg:#FFFFFF;--lcard:#FFFFFF;--dbg:#181814;--dfg:#EEEFE8;--dbtn:#BCC0AD;--dbtn-fg:#1D1E18;--dcard:#21221C;--delay:210ms">
+            <div class="style-preview" aria-hidden="true">
+              <div class="mini light"><div class="mini-top"><i></i><i></i><i></i><b></b></div><span class="mini-line w95"></span><span class="mini-line w75"></span><span class="mini-line w55"></span><div class="mini-card"><span class="mini-line w75"></span><span class="mini-btn">Aa</span></div></div>
+              <div class="mini dark"><div class="mini-top"><i></i><i></i><i></i><b></b></div><span class="mini-line w95"></span><span class="mini-line w75"></span><span class="mini-line w55"></span><div class="mini-card"><span class="mini-line w75"></span><span class="mini-btn">Aa</span></div></div>
+            </div>
+            <div class="style-meta"><h3>茶白 <span>Tea</span></h3><div class="swatches" aria-hidden="true"><i style="--sw:#F4F4F0"></i><i style="--sw:#5D684F"></i><i style="--sw:#181814"></i><i style="--sw:#BCC0AD"></i></div></div>
+          </article>
+          <article class="style-card reveal" style="--lbg:#F0F2F0;--lfg:#222724;--lbtn:#5A6762;--lbtn-fg:#FFFFFF;--lcard:#FCFDFD;--dbg:#131514;--dfg:#ECEFED;--dbtn:#B8C0BB;--dbtn-fg:#1B1E1C;--dcard:#1C1F1D;--delay:280ms">
+            <div class="style-preview" aria-hidden="true">
+              <div class="mini light"><div class="mini-top"><i></i><i></i><i></i><b></b></div><span class="mini-line w95"></span><span class="mini-line w75"></span><span class="mini-line w55"></span><div class="mini-card"><span class="mini-line w75"></span><span class="mini-btn">Aa</span></div></div>
+              <div class="mini dark"><div class="mini-top"><i></i><i></i><i></i><b></b></div><span class="mini-line w95"></span><span class="mini-line w75"></span><span class="mini-line w55"></span><div class="mini-card"><span class="mini-line w75"></span><span class="mini-btn">Aa</span></div></div>
+            </div>
+            <div class="style-meta"><h3>雾灰 <span>Mist</span></h3><div class="swatches" aria-hidden="true"><i style="--sw:#F0F2F0"></i><i style="--sw:#5A6762"></i><i style="--sw:#131514"></i><i style="--sw:#B8C0BB"></i></div></div>
+          </article>
+        </div>
+        <p class="style-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v4m0 4h.01"/></svg><span data-en="Hue rotation preserves relative luminance, so every style keeps the same WCAG AA guarantee — verified across 15,120 pairs, measured minimum 4.58:1.">色相旋转保持相对亮度，因此每套风格都拥有同样的 WCAG AA 保证——15,120 组实测，最低 4.58:1。</span></p>
+      </div>
+    </section>
+
+    <section class="section features" id="features">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow" data-en="FEATURES">特性</span>
+          <h2 data-en="Built for long sessions.">为长时间阅读与编码而设计</h2>
+          <p data-en="Not just a palette swap: native theme registration, a bilingual settings console, flash-free first paint and careful engineering under the hood.">不只是换一套颜色：原生主题注册、双语设置控制台、无闪烁首屏，以及在细节处较真的工程实现。</p>
+        </div>
+        <div class="feature-grid">
+          <article class="feature-card reveal">
+            <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r="1"/><circle cx="17.5" cy="10.5" r="1"/><circle cx="8.5" cy="7.5" r="1"/><circle cx="6.5" cy="12.5" r="1"/><path d="M12 2a10 10 0 1 0 0 20c1.2 0 2-.8 2-1.8 0-.6-.3-1-.6-1.4-.3-.4-.6-.8-.6-1.3 0-1 .8-1.8 1.8-1.8H17a5 5 0 0 0 5-5C22 5.8 17.5 2 12 2Z"/></svg></span>
+            <h3 data-en="Natively registered themes">原生注册的 10 款主题</h3>
+            <p data-en="Each style and color scheme is registered via ctx.theme.register() — a real theme the host understands, not a CSS variable override. Switching to built-in light, dark or system yields automatically, and you can re-take over at any time.">每套风格与明暗都通过 <code>ctx.theme.register()</code> 注册为宿主承认的真正主题，而非仅覆盖 CSS 变量。切到内置浅色 / 深色 / 跟随系统时会自动让位，也可随时重新启用。</p>
+          </article>
+          <article class="feature-card reveal" style="--delay:70ms">
+            <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v5.2c0 4.5 3.2 8.4 7.5 9.8 4.3-1.4 7.5-5.3 7.5-9.8V6L12 3Z"/><path d="m8.7 12.2 2.2 2.2 4.4-4.4"/></svg></span>
+            <h3 data-en="WCAG AA contrast guarantee">WCAG AA 对比度保证</h3>
+            <p data-en="165 design tokens across 5 styles × 3 depth levels × 3 border strengths × 7 accents × 2 color schemes × 24 text/background pairs: 15,120 combinations, all ≥ 4.5:1 with a measured minimum of 4.58:1.">165 个设计令牌，覆盖 5 风格 × 3 层次 × 3 描边 × 7 强调色 × 2 明暗 × 24 组文字 / 背景对，共 <strong>15,120 组</strong>，全部 ≥ 4.5:1，实测最低 4.58:1。</p>
+          </article>
+          <article class="feature-card reveal" style="--delay:140ms">
+            <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M2 14h4M10 8h4M18 16h4"/></svg></span>
+            <h3 data-en="Deep personalization">完整个性化</h3>
+            <p data-en="Follow system, light or dark; three canvas depth levels; three border strengths; seven preset accents plus any custom accent; four validated syntax palettes; and code font size from 10 to 16 px.">跟随系统 / 浅色 / 深色；三档画布层次、三档描边力度、7 个预设强调色与任意自定义色、4 套经校验的语法配色，以及 10–16 px 的代码字号。</p>
+          </article>
+          <article class="feature-card reveal">
+            <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4.5 13.5H11L10 22l9-12h-6.5L13 2Z"/></svg></span>
+            <h3 data-en="Flash-free first paint">无闪烁首屏</h3>
+            <p data-en="The Host half injects a tiny pre-paint script through webserver/index-inject, painting the canvas in your saved Bean Green background on the very first frame — no white or black flash on reload.">Host 半边通过 <code>webserver/index-inject</code> 注入极小的预绘制脚本，在第一帧就用已保存的豆沙绿底色绘制画布，刷新时不再先闪白或闪黑。</p>
+          </article>
+          <article class="feature-card reveal" style="--delay:70ms">
+            <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2.5"/><path d="M3 9h18M8 22h8M12 18v4"/></svg></span>
+            <h3 data-en="Bilingual settings &amp; backup">双语设置页与配置备份</h3>
+            <p data-en="A dedicated Bean Green page in Settings with live preview, style gallery and controls in 简体中文 / English. Export or import your JSON config, reset to defaults, and sync preferences across windows instantly.">设置里独立的「豆沙绿」页面：实时预览、风格画廊与全部控件支持中英文。配置可导出 / 导入 JSON、一键恢复默认，并在多窗口间即时同步。</p>
+          </article>
+          <article class="feature-card reveal" style="--delay:140ms">
+            <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v5.2c0 4.5 3.2 8.4 7.5 9.8 4.3-1.4 7.5-5.3 7.5-9.8V6L12 3Z"/><path d="m9 12 2.2 2.2 4.3-4.3"/></svg></span>
+            <h3 data-en="Local-only, clean uninstall">纯本地运行，可干净卸载</h3>
+            <p data-en="No telemetry, no external requests — your preferences stay in this browser's localStorage. Every theme, style and listener is registered as a Cordis effect, so uninstalling restores the host defaults completely.">无遥测、无外部网络请求，偏好只保存在本机浏览器 localStorage。所有主题、样式与监听都登记在 Cordis effect 中，卸载后宿主默认外观完全恢复。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="install">
+      <div class="container">
+        <div class="install-card reveal">
+          <div class="install-copy">
+            <span class="eyebrow" data-en="INSTALL">安装</span>
+            <h2 data-en="Two steps to a calmer workspace.">两步开始，换一片柔和的绿</h2>
+            <p data-en="Install better-green from the DSH plugin manager or DSH Market, then pick your style under Settings → 豆沙绿. Requires DeepSeek Harness ^0.4.0-rc.2.">通过 DSH 插件管理器或 DSH Market 安装 <strong>better-green</strong>，然后在「设置 → 豆沙绿」挑选喜欢的风格即可。需要 DeepSeek Harness <code>^0.4.0-rc.2</code>。</p>
+            <div class="command-box">
+              <span class="prompt" aria-hidden="true">$</span>
+              <code id="installCommand">dsh plugin install better-green</code>
+              <button class="copy-btn" id="copyBtn" type="button" data-copied-zh="已复制" data-copied-en="Copied" aria-label="复制安装命令" data-en-aria="Copy install command">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>
+                <span data-en="Copy">复制</span>
+              </button>
+            </div>
+            <p class="install-alt"><span data-en="Or search “Better Green / 豆沙绿” in DSH Market, or use npm:">也可以在 DSH Market 搜索「Better Green / 豆沙绿」一键安装，或使用 npm：</span> <code class="kbd">npm install better-green</code></p>
+            <p class="install-alt"><span data-en="Already on 0.3.0? Remove it and install 0.3.1 — the published bundle id fix is required for the official loader.">如果安装过 0.3.0，请先移除再安装 0.3.1——修复发布包模块 ID 后才能被官方加载器正常加载。</span></p>
+            <div class="install-links">
+              <a class="link-pill" href="https://www.npmjs.com/package/better-green" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 19h16"/></svg>npm · better-green</a>
+              <a class="link-pill" href="https://github.com/y-Adrian/better-green/releases/tag/v0.3.1" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3v12"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="6" r="3"/><path d="M6 6a9 9 0 0 0 9 9h3"/></svg>Release v0.3.1</a>
+              <a class="link-pill" href="https://github.com/y-Adrian/better-green" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 6-6 6 6 6M16 6l6 6-6 6"/></svg><span data-en="Source &amp; issues">源码与问题反馈</span></a>
+            </div>
+          </div>
+          <aside class="steps">
+            <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11 12 14 20 6"/><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></svg><span data-en="Quick start">快速上手</span></h3>
+            <ol>
+              <li><span><strong data-en="Install &amp; reload.">安装并重载。</strong> <span data-en="Install better-green from the plugin manager / DSH Market, then restart or reload DSH.">从插件管理器或 DSH Market 安装 better-green，然后重启或重载 DSH。</span></span></li>
+              <li><span><strong data-en="Open Settings → Bean Green.">打开「设置 → 豆沙绿」。</strong> <span data-en="It is the leaf icon in the settings navigation; your workspace turns Bean Green on first install and follows the system appearance by default.">左侧设置导航中的叶子图标。首次安装后默认启用「豆沙绿 · 跟随系统」。</span></span></li>
+              <li><span><strong data-en="Pick a style, tune your taste.">挑一套风格，按喜好微调。</strong> <span data-en="Choose any of the five styles instantly; adjust depth, borders, accent color, syntax palette and code font size in Personalization.">在风格画廊点选任意风格即时生效；在个性化中调整层次、描边、强调色、语法配色与代码字号。</span></span></li>
+              <li><span><strong data-en="Yield or re-enable at any time.">随时让位，随时重新启用。</strong> <span data-en="Choosing built-in light, dark or system under Settings → Appearance lets Bean Green step aside; click “Apply this theme” to take over again.">在「设置 → 外观」选择内置浅色 / 深色 / 跟随系统即可关闭它；再次点击「应用此主题」即可重新启用。</span></span></li>
+            </ol>
+            <p class="steps-foot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg><span data-en="Preferences live in this browser's localStorage; code font size is saved to the current DSH profile.">偏好保存在浏览器 localStorage 中；代码字号通过 DSH 主题服务保存到当前 profile。</span></p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="terminal" style="padding-top:20px">
+      <div class="container">
+        <div class="terminal-card reveal">
+          <figure class="terminal-shot">
+            <img src="assets/terminal/preview.png" width="1080" height="700" loading="lazy" alt="豆沙绿 macOS Terminal.app 浅色与深色主题预览" data-en-alt="Bean Green light and dark themes for macOS Terminal.app">
+          </figure>
+          <div class="terminal-copy">
+            <span class="eyebrow" data-en="BONUS · MACOS TERMINAL">附带 · MACOS 终端</span>
+            <h2 data-en="Matching Bean Green for your terminal.">同款豆沙绿，也配好你的终端</h2>
+            <p data-en="High-contrast themes crafted for macOS Terminal.app: a light default and a matching dark companion, both in Menlo 14 with all 16 ANSI colors checked. iTerm2 presets are included too.">为 macOS 自带 Terminal.app 制作的高对比度主题：默认浅色版与同色系深色版，均为 Menlo 14，16 色 ANSI 全部经过对比度校验；同时附带 iTerm2 配色预设。</p>
+            <div class="downloads">
+              <a class="download-link" href="assets/terminal/bean-green-light.terminal" download="豆沙绿.terminal" data-en-aria="Download Terminal.app light theme">
+                <span class="dl-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="m7 9 3 3-3 3m5 0h5"/></svg></span>
+                <span><strong data-en="Terminal.app · Light">Terminal.app · 浅色</strong><small>.terminal · <span data-en="default / high contrast">默认 / 高对比度版</span></small></span>
+              </a>
+              <a class="download-link" href="assets/terminal/bean-green-dark.terminal" download="豆沙绿·暗.terminal" data-en-aria="Download Terminal.app dark theme">
+                <span class="dl-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="m7 9 3 3-3 3m5 0h5"/></svg></span>
+                <span><strong data-en="Terminal.app · Dark">Terminal.app · 深色</strong><small>.terminal · <span data-en="matching dark companion">同色系深色版</span></small></span>
+              </a>
+              <a class="download-link" href="assets/terminal/bean-green-light.itermcolors" download="豆沙绿.itermcolors" data-en-aria="Download iTerm2 light color preset">
+                <span class="dl-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 19h16"/></svg></span>
+                <span><strong data-en="iTerm2 · Light">iTerm2 · 浅色</strong><small>.itermcolors · <span data-en="color preset">配色预设</span></small></span>
+              </a>
+              <a class="download-link" href="assets/terminal/bean-green-dark.itermcolors" download="豆沙绿·暗.itermcolors" data-en-aria="Download iTerm2 dark color preset">
+                <span class="dl-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 19h16"/></svg></span>
+                <span><strong data-en="iTerm2 · Dark">iTerm2 · 深色</strong><small>.itermcolors · <span data-en="color preset">配色预设</span></small></span>
+              </a>
+            </div>
+            <p class="terminal-tip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg><span data-en="Terminal.app: double-click the .terminal file to import, then select 豆沙绿 and click “Default”. iTerm2: Settings → Profiles → Colors → Color Presets → Import.">Terminal.app：双击 <code>.terminal</code> 文件导入，在描述文件中选中「豆沙绿」并点「默认」。iTerm2：设置 → Profiles → Colors → Color Presets → Import。</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="#top" aria-label="回到顶部" data-en-aria="Back to top">
+            <img src="assets/icon.svg" alt="" width="32" height="32">
+            <span class="brand-name">豆沙绿</span>
+            <span class="brand-en">Better Green</span>
+          </a>
+          <p data-en="A calm, high-contrast theme bundle for DeepSeek Harness — open source under the MIT license, crafted with care for your eyes.">为 DeepSeek Harness 打造的沉静高对比度主题，以 MIT 许可开源，认真对待你的眼睛。</p>
+        </div>
+        <div class="footer-col">
+          <h4 data-en="Project">项目</h4>
+          <ul>
+            <li><a href="https://github.com/y-Adrian/better-green" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+            <li><a href="https://www.npmjs.com/package/better-green" target="_blank" rel="noopener noreferrer">npm</a></li>
+            <li><a href="https://github.com/y-Adrian/better-green/releases" target="_blank" rel="noopener noreferrer">Releases</a></li>
+            <li><a href="https://github.com/y-Adrian/better-green/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer">Changelog</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 data-en="Community">社区</h4>
+          <ul>
+            <li><a href="https://github.com/awesome-dsh-plugin/awesome-dsh-plugin" target="_blank" rel="noopener noreferrer">awesome-dsh-plugin</a></li>
+            <li><a href="https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/28670" target="_blank" rel="noopener noreferrer">Listing PR #28670</a></li>
+            <li><a href="https://github.com/y-Adrian/better-green/issues" target="_blank" rel="noopener noreferrer">Issues</a></li>
+            <li><a href="https://github.com/y-Adrian/better-green/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT License</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 data-en="On this page">本页</h4>
+          <ul>
+            <li><a href="#styles" data-en="Styles">风格</a></li>
+            <li><a href="#features" data-en="Features">特性</a></li>
+            <li><a href="#install" data-en="Install">安装</a></li>
+            <li><a href="#terminal" data-en="Terminal themes">终端主题</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span id="year">2027</span> Adrian · MIT License</span>
+        <span><span data-en="Built for DeepSeek Harness">为 DeepSeek Harness 而作</span><span class="dot-sep">·</span><a href="https://github.com/y-Adrian/better-green" target="_blank" rel="noopener noreferrer">github.com/y-Adrian/better-green</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var langKey = 'bg-site-lang';
+      var themeKey = 'bg-site-theme';
+      var isEn = false;
+      try { isEn = localStorage.getItem(langKey) === 'en'; } catch (e) {}
+
+      function t(zh, en) { return isEn ? en : zh; }
+
+      function applyLang() {
+        document.querySelectorAll('[data-en]').forEach(function (el) {
+          if (!el.hasAttribute('data-zh')) el.setAttribute('data-zh', el.textContent);
+          el.textContent = isEn ? el.getAttribute('data-en') : el.getAttribute('data-zh');
+        });
+        document.querySelectorAll('[data-en-aria]').forEach(function (el) {
+          if (!el.hasAttribute('data-zh-aria')) el.setAttribute('data-zh-aria', el.getAttribute('aria-label') || '');
+          el.setAttribute('aria-label', isEn ? el.getAttribute('data-en-aria') : el.getAttribute('data-zh-aria'));
+        });
+        document.querySelectorAll('[data-en-alt]').forEach(function (el) {
+          if (!el.hasAttribute('data-zh-alt')) el.setAttribute('data-zh-alt', el.getAttribute('alt') || '');
+          el.setAttribute('alt', isEn ? el.getAttribute('data-en-alt') : el.getAttribute('data-zh-alt'));
+        });
+        root.lang = isEn ? 'en' : 'zh-CN';
+        var langBtn = document.getElementById('langToggle');
+        langBtn.textContent = isEn ? '中文' : 'EN';
+        langBtn.setAttribute('aria-label', isEn ? '切换到中文' : 'Switch to English');
+        var copyLabel = document.querySelector('#copyBtn span');
+        if (copyLabel) copyLabel.textContent = isEn ? 'Copy' : '复制';
+        var menuBtn = document.getElementById('menuToggle');
+        menuBtn.setAttribute('aria-label', isEn ? (nav.classList.contains('open') ? 'Close navigation menu' : 'Open navigation menu') : (nav.classList.contains('open') ? '关闭导航菜单' : '打开导航菜单'));
+        var themeBtn = document.getElementById('themeToggle');
+        var isDark = root.dataset.theme === 'dark';
+        themeBtn.setAttribute('aria-label', isEn ? (isDark ? 'Switch to light mode' : 'Switch to dark mode') : (isDark ? '切换到浅色模式' : '切换到深色模式'));
+        try { localStorage.setItem(langKey, isEn ? 'en' : 'zh'); } catch (e) {}
+      }
+
+      var nav = document.getElementById('siteNav');
+      var langBtn = document.getElementById('langToggle');
+      var menuBtn = document.getElementById('menuToggle');
+      langBtn.addEventListener('click', function () { isEn = !isEn; applyLang(); });
+
+      function setTheme(theme) {
+        root.dataset.theme = theme;
+        try { localStorage.setItem(themeKey, theme); } catch (e) {}
+        var btn = document.getElementById('themeToggle');
+        var isDark = theme === 'dark';
+        btn.setAttribute('aria-label', t(isDark ? '切换到浅色模式' : '切换到深色模式', isDark ? 'Switch to light mode' : 'Switch to dark mode'));
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute('content', isDark ? '#0D120C' : '#F5F9F0');
+      }
+      document.getElementById('themeToggle').addEventListener('click', function () {
+        setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark');
+      });
+
+      menuBtn.addEventListener('click', function () {
+        var open = nav.classList.toggle('open');
+        menuBtn.setAttribute('aria-expanded', String(open));
+        menuBtn.setAttribute('aria-label', isEn ? (open ? 'Close navigation menu' : 'Open navigation menu') : (open ? '关闭导航菜单' : '打开导航菜单'));
+      });
+      nav.querySelectorAll('a').forEach(function (a) {
+        a.addEventListener('click', function () {
+          nav.classList.remove('open');
+          menuBtn.setAttribute('aria-expanded', 'false');
+        });
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && nav.classList.contains('open')) {
+          nav.classList.remove('open');
+          menuBtn.setAttribute('aria-expanded', 'false');
+          menuBtn.focus();
+        }
+      });
+      document.addEventListener('click', function (e) {
+        if (nav.classList.contains('open') && !nav.contains(e.target) && !menuBtn.contains(e.target)) {
+          nav.classList.remove('open');
+          menuBtn.setAttribute('aria-expanded', 'false');
+        }
+      });
+
+      var header = document.getElementById('siteHeader');
+      function onScroll() { header.classList.toggle('scrolled', window.scrollY > 8); }
+      onScroll();
+      window.addEventListener('scroll', onScroll, { passive: true });
+
+      var toastTimer, copyTimer;
+      var toast = document.getElementById('toast');
+      function showToast(text) {
+        toast.textContent = text;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { toast.classList.remove('show'); }, 1900);
+      }
+      var copyBtn = document.getElementById('copyBtn');
+      copyBtn.addEventListener('click', function () {
+        var text = document.getElementById('installCommand').textContent.trim();
+        function done(ok) {
+          var label = copyBtn.querySelector('span');
+          if (ok) {
+            copyBtn.classList.add('copied');
+            label.textContent = isEn ? copyBtn.dataset.copiedEn : copyBtn.dataset.copiedZh;
+            showToast(t(isEn ? copyBtn.dataset.copiedEn : copyBtn.dataset.copiedZh, copyBtn.dataset.copiedEn));
+            clearTimeout(copyTimer);
+            copyTimer = setTimeout(function () {
+              copyBtn.classList.remove('copied');
+              label.textContent = isEn ? 'Copy' : '复制';
+            }, 2200);
+          } else {
+            showToast(t('复制失败，请手动选择命令', 'Copy failed — please select the command manually'));
+          }
+        }
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(false); });
+        } else {
+          try {
+            var ta = document.createElement('textarea');
+            ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+            document.body.appendChild(ta); ta.select();
+            var ok = document.execCommand('copy');
+            document.body.removeChild(ta); done(ok);
+          } catch (e) { done(false); }
+        }
+      });
+
+      document.getElementById('year').textContent = String(new Date().getFullYear());
+      var mq = window.matchMedia('(prefers-color-scheme: dark)');
+      if (mq.addEventListener) mq.addEventListener('change', function (e) {
+        var saved = null; try { saved = localStorage.getItem(themeKey); } catch (err) {}
+        if (!saved) root.dataset.theme = e.matches ? 'dark' : 'light';
+      });
+
+      setTheme(root.dataset.theme === 'dark' ? 'dark' : 'light');
+      applyLang();
+
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var reveals = document.querySelectorAll('.reveal');
+      if (reduce || !('IntersectionObserver' in window)) {
+        reveals.forEach(function (el) { el.classList.add('visible'); });
+      } else {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) { entry.target.classList.add('visible'); io.unobserve(entry.target); }
+          });
+        }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+        reveals.forEach(function (el) { io.observe(el); });
+      }
+    })();
+  </script>
+</body>
+</html>
